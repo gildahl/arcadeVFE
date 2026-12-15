@@ -2,6 +2,11 @@
 ### The Virtual Arcade Front End for ATC
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
+Versioning
+==========
+If using **ATC** 3.6, please use **arcadeVFE** 1.2.2.1.
+If using **ATC** 4.0, please use **arcadeVFE** 1.4.0.0 or higher (coming soon). 
+
 Summary
 =======
 Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that could still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE** seeks to fill.
