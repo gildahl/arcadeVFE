@@ -10,12 +10,13 @@ If using **ATC** 4.0, please use **arcadeVFE** 1.4.0.0 or higher (coming soon).
 
 Prerequisties
 =============
-* A fully working and tested **Arcade Time Capsule** (ATC) installation with all roms properly placed in ATC's rom folder(s).
-* ROMs for **ATC** *must* be compressed into standard .zip files. They may not be in folders or compressed in a different form such as 7z. If you currently have rom files in folders or 7z format, you will need to convert them into .zip files and remove the previous files.
+* A fully working and tested **Arcade Time Capsule** (ATC) installation with all roms properly placed and tested in ATC's rom folder(s).
+* ROMs for **ATC** *must* be compressed into standard .zip files. They may not be in folders or compressed in a different form such as 7z. If you currently have rom files in folders or 7z format, they must be converted into .zip files and the previous files removed.
+* Both ATC and arcadeVFE must be installed to folders having read/write access.
 
 Summary
 =======
-Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that could still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE** seeks to fill.
+Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that are still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE** seeks to fill.
 
 To this end, **arcadeVFE** includes these features: 
 
