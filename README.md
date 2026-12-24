@@ -4,7 +4,7 @@
 
 Versions
 ========
-If using **ATC** 4.0, please use **arcadeVFE** 1.4.0.0 or higher (coming soon).
+If using **ATC** 4.0, please use **arcadeVFE** 1.4 or higher (coming soon).
 
 If using **ATC** 3.6, please use **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
