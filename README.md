@@ -52,11 +52,12 @@ Installation
 ============
 To install arcadeVFE 1.4, follow these four steps:
 1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.2.2.1) page.
+
 2. Run the installer and follow the prompts.
 3. At the end of the install, accept the option to launch **arcadeVFE**.
 4. In the **Initial Setup Dialog** that follows, enter ATC's rom folder in the bottom field and your initials in the **Player Initials** field, then press **Apply**.<br/>
 
-<img width="400" alt="Initial Setup" src="https://github.com/user-attachments/assets/c92d3381-34c2-49f5-b34d-38c6d9fe18c5" /><br/>
+<img width="543" height="241" alt="image" src="https://github.com/user-attachments/assets/7e59fda8-308a-4af2-a3ef-2b6c4c35decc" /><br/>
 
 Before pressing **Close** to complete the installation, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's configuration, high score, and rom files.
 
