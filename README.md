@@ -1,4 +1,4 @@
-# arcadeVFE 1.2.2
+# arcadeVFE for ATC 1.2.2
 ### A Virtual Arcade Front End for Arcade Time Capsule
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
