@@ -4,29 +4,28 @@
 
 Versions
 ========
-If using **ATC** 3.6, please use **arcadeVFE** 1.2.2.1.
+If using **ATC** 4.0, please use **arcadeVFE** 1.4.0.0 or higher (coming soon).
 
-If using **ATC** 4.0, please use **arcadeVFE** 1.4.0.0 or higher (coming soon). 
+If using **ATC** 3.6, please use **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
 Prerequisties
 =============
-* A fully working and tested **Arcade Time Capsule** (ATC) installation with all roms properly placed and tested in ATC's rom folder(s).
-* ROMs for **ATC** *must* be compressed into standard .zip files. They may not be in folders or compressed in a different form such as 7z. If you currently have rom files in folders or 7z format, they must be converted into .zip files and the previous files removed.
-* Both ATC and arcadeVFE must be installed to folders having read/write access.
+* **Arcade Time Capsule 4.0** (ATC) installed to a folder with read/write access.
+* ROMs for **ATC** must be in .zip files. They may not be in folders or compressed in a different form such as 7z. If you currently have rom files in folders or 7z format, they must be converted into .zip files and the previous files removed. These roms may be installed manually or you may use the [**ROM Copy**](#Copy-ROMs-to-ATC) feature of arcadeVFE to assist in copying these from sets you have.
 
 Summary
 =======
-Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that are still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE** seeks to fill.
+Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that are still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE for ATC** seeks to fill.
 
 To this end, **arcadeVFE** includes these features: 
 
 * Ability to automatically execute one or more commands upon startup of any game in the arcade. This can be used to call command line applications like [**Virtual Controller**](https://sourceforge.net/projects/vjoy-controller/) or other programmable game controller software to create game-specific custom configurations, reorient a [ServoStik](https://www.ultimarc.com/arcade-controls/joysticks/servostik/), etc. This makes possible the ability to do anything from tweaking the button layout of a gamepad or fightstick on a per-game basis to building an [advanced composite control panel](https://docs.google.com/document/d/1_UpA_Fa-1jQdQMLDDSFTut15gjGnhjljFkd_raw9Ox4/edit?tab=t.0) that adjusts to every game in the virtual arcade, just like the more advanced panels used in many conventional multicade arcade machines.
 * A detailed [game information overlay](#GameInfo) that can be viewed in VR using one's favorite desktop portal.
 * Ability to browse high score leaderboards for supported games, as well as a [**MARQUEE Scorecard**](#MARQUEE-Scorecard-Entry) high score editor permitting entry of high scores for **all** games in the arcade, along with taking screenshots of those scores.
-* File management tools allowing you to back-up and restore ATC rom files, controller configuration files and high score/nvram files, for recovery, resets, or experimentation.
-* An arcade machine location directory and editor to more easily locate your favorite machines in the virtual arcade.
+* File management tools allowing you to back-up and restore ATC rom files, controller configuration files and machine state files, for recovery, resets, or experimentation.
+* A directory of all machines in ATC, making it easy to locate your favorite machines in the virtual arcade.
 * A rom copy feature that can simplify installation of the correct roms into **Arcade Time Capsule**.
-* A rom audit feature that can help determine whether your rom set is suitable for **Arcade Time Capsule**.
+* Identification of missing roms to help determine whether your rom set is complete.
 * Manual execution of command line actions whenever a particular keyboard key or game controller button is pressed.
 * Mapping of controller buttons to keyboard keys in order to, for example, better facilitate access to the **MAME** tab configuration menus, or player height adjustment while in VR.
 * Voice notification of game control layout changes.
@@ -51,7 +50,7 @@ Tested Software
 
 Installation
 ============
-To install arcadeVFE 1.2.2.1, follow these four steps:
+To install arcadeVFE 1.4, follow these four steps:
 1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.2.2.1) page.
 2. Run the installer and follow the prompts.
 3. At the end of the install, accept the option to launch **arcadeVFE**.
@@ -59,7 +58,7 @@ To install arcadeVFE 1.2.2.1, follow these four steps:
 
 <img width="400" alt="Initial Setup" src="https://github.com/user-attachments/assets/c92d3381-34c2-49f5-b34d-38c6d9fe18c5" /><br/>
 
-Before pressing **Close** to complete the installation, you may wish to press the **Audit ROMs...** button to perform a quick validation of your rom collection. You may also want to click on **File Tools...** and press backup on each of the three panels to back-up ATC's configuration, high score, and rom files.
+Before pressing **Close** to complete the installation, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's configuration, high score, and rom files.
 
 <img width="500" alt="File tools - backup" src="https://github.com/user-attachments/assets/b6878b5f-ce82-4a62-b458-89d4aed9abee" /><br/>
 
@@ -67,7 +66,7 @@ If you are new to ATC and have not yet installed any roms, you may wish to refer
 
 >[!NOTE]
 > * If you are already running version 1.2.0 through 1.2.2, just install version 1.2.2.1 to the same folder and you will be automatically upgraded. 
-> * If you are running version 1.1 or earlier, it is **strongly** recommended to install 1.2.2.1 into a new folder due to the use of a new installer, new defaults, and new plug-in architecture. 
+> * If you are running version 1.2.2.1 or earlier, you should completely un must install version 1.4 a new folder. 
 > * arcadeVFE has only been tested with ATC 3.6; however, if you wish to try it with other arcade software, you may chose the **Other** option in the **Initial Setup Dialog** under **Choose your arcade software**, though some features are disabled in this mode. There are also no guarantees on how well it will work, but feel free to report your findings.
 
 Quick Tour
