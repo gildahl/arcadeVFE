@@ -111,7 +111,7 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 8. When finished, go back to the Settings screen and review the **Choose ROM** list to see if any games indicate a missing rom.
 
 > [!TIP]
-> * There is some flexibility in the romsets you use. The folders are mainly to determine what Libretro core is used to run the ROM. If you use romsets other than those listed above, just make sure you test each game to confirm that it works.
+> * There is some flexibility in the romsets you use. The folders are mainly to organize roms and help target what Libretro core is used to run the ROM. If you use romsets other than those listed above, just make sure you test each game to confirm that it works.
 > * Games with a forced core will run in that core even if the rom is in different romset folder.
 > * For games that accept "Any" romset, ATC will search for roms in 3 steps:</br>
 >   0.139/0.139u1 --> 0.159 --> 0.200+.
