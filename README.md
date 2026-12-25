@@ -111,7 +111,10 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 7. Finally, close the **Copy Roms** dialog and press the **Audit Roms** button on the **Initial Setup** dialog to confirm that your rom set is good.
 
 > [!TIP]
-> * There is some flexibility in the romsets you use. The folders are mainly to determine what Libretro core is used to run the ROM. If you romsets other than those listed above, just make sure you test each game to confirm that it works. 
+> * There is some flexibility in the romsets you use. The folders are mainly to determine what Libretro core is used to run the ROM. If you use romsets other than those listed above, just make sure you test each game to confirm that it works.
+> * For games that accept "Any" romset, ATC will search for roms in 3 steps:</br>
+>   0.139/0.139u1 --> 0.159 --> 0.200+.
+> * If a game only accepts romsets compatible with MAME 2010, then ATC will only look at the 0.139 and 0.139u1 folders. If a rom is moved from another folder into the 0.159 folder, it will be run with the 2014 core. Roms placed in folders 0.200 and above are run with the "Current" core.
 
 Log
 ===
