@@ -91,10 +91,11 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 
 **Copy the ROMS:**
 1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Ensure the **ROM folder to monitor** field contains a path to the ATC root roms folder on your PC.</br>
+2. Next, press the **File Tools...** button.<br/>
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2b3fdd0b-668d-41df-a1ea-fdabc39e282d" /></br>
 
-2. Next, press the **File Tools...** button, and then the **Copy...** button on the **File Tools** screen.<br/>
+2. Then press the **Copy...** button on the **File Tools** screen.<br/>
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" /></br>
 
