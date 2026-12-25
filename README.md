@@ -331,16 +331,15 @@ Whenever you change controller settings using the **MAME** `Tab` menu within gam
 
 1. **Backup**: This button backs-up all `*.cfg` files in ATC.
 2. **Restore**: This button restores all `*.cfg` files from the backup you made, overwriting existing `*.cfg` files in ATC with the backed-up ones.
-3. **Delete**: This button deletes all `*.cfg` files in ATC. This has the effect of returning all games to their default settings (since ATC will regenerate them).
-4. **Patch**: This button patches all rotary games in ATC to provide the Positional Analog Inc and Dec settings with mappable values so that you can more easily configure joysticks like the GRS Ikari Warriors stick. It is recommended that you perform a backup before using this feature in case the changes aren't what you had in mind.<br/>
+<br/>
 
 ### Machine States (*.hi, *.nv, *.diff, and state folders)
 Use these settings to backup machine states. Additionally, if you would like to make the arcade "your own" and reset all the machines to their original factory states so that you may conduct high score campaigns from "scratch", you can follow this procedure.
 
 1. **Backup**: Press Backup to backup all state files in ATC.
-2. **Reset**: Press Reset to delete all state files in ATC. This will reset all machines in ATC to their original factory states. Note that this will remove all previously attained high scores, and will also make some machines (such as the Williams machines and Raiden Fighters series machines) go through their initialization processes again. _Note that arcadeVFE Marquee High Scores are NOT reset_
-3. **Restore**: Press this in the event that you would like to restore all state files previously backed-up.
-
+2. **Restore**: Press this in the event that you would like to restore all state files previously backed-up.
+3. **Reset**: Press Reset to delete all state files in ATC. This will reset all machines in ATC to their original factory states. Note that this will remove all previously attained high scores, and will also make some machines (such as the Williams machines and Raiden Fighters series machines) go through their initialization processes again. _Note that arcadeVFE Marquee High Scores are NOT reset_
+   
 vfe.ini Settings
 ================
 Most of the settings stored in the `.\Config\vfe.ini` file are set in the user interface, so most users will never need to access or modify this file directly. However, there are a few settings that can only be changed in this file that some users may have an interest in.
