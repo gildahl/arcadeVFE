@@ -108,7 +108,6 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 5. Choose `0.139u1` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.139u1 roms, select it, and perform the copy operation when prompted.
 6. Choose `0.159` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.159 roms, select it, and perform the copy operation when prompted.
 7. Choose `0.287` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.287 roms, select it, and perform the copy operation when prompted.
-7. Finally, close the **Copy Roms** dialog and press the **Audit Roms** button on the **Initial Setup** dialog to confirm that your rom set is good.
 
 > [!TIP]
 > * There is some flexibility in the romsets you use. The folders are mainly to determine what Libretro core is used to run the ROM. If you use romsets other than those listed above, just make sure you test each game to confirm that it works.
