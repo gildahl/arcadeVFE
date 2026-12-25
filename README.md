@@ -90,12 +90,13 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 > _Roms must be in separate .zip files for each game. arcadeVFE will not work correctly if roms are stored in uncompressed subfolders, or in a single large zip file, or in another compression format (such as 7z)._
 
 **Copy the ROMS:**
-1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Ensure the **ROM folder to monitor** field contains a path to the ATC root roms folder on your PC.
-2. Next, press the **File Tools...** button, and then the **Copy...** button on the **File Tools** screen.<br/>
+1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Ensure the **ROM folder to monitor** field contains a path to the ATC root roms folder on your PC.</br>
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2b3fdd0b-668d-41df-a1ea-fdabc39e282d" /></br>
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" />
-</br>
+
+2. Next, press the **File Tools...** button, and then the **Copy...** button on the **File Tools** screen.<br/>
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" /></br>
 
 3. This will reveal the **Copy romset to ROM folder** dialog. It is recommended that you leave the checkbox to copy BIOS file checked, even if you are using a non-merged set.
 
