@@ -10,7 +10,7 @@ If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not suppo
 
 Summary
 =======
-Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that are still be of benefit to VR arcade players--if they could be made to work. This is the gap that **arcadeVFE for ATC** seeks to fill.
+Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that can still benefit VR arcade players. This is the gap that **arcadeVFE for ATC** seeks to fill.
 
 To this end, **arcadeVFE** includes these features: 
 
