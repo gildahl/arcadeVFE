@@ -324,14 +324,13 @@ Within the **Initial Setup** dialog there is a button called **File Tools...** t
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/151e3335-a469-4cda-92b4-803c62706a60" /><br/>
 
 ### ROM Files
-Use the buttons in this group to backup, restore, [copy](#Copy-ROMs-to-ATC), and copy ATC rom files.
+Use the buttons in this group to backup, restore, and copy ATC rom files.
 
-### TAB Menu Controller Files
+### Controller Files
 Whenever you change controller settings using the **MAME** `Tab` menu within games in ATC, these changes will be stored in `*.cfg` files inside ATC's `\Arcade Time Capsule\RetroVRArcade\Plugins\save\mame*` folders. The risk in making such changes is that as soon as you do so, your change is saved immediately, overwriting previous settings, which can sometimes take some effort to undo if you make a mistake--or sometimes you just want to make experimental changes without concern about reverting. To assist with this, within the **Initial Setup** dialog there is a button called **Config Tools...** that will permit you perform the following actions:
 
 1. **Backup**: This button backs-up all `*.cfg` files in ATC.
 2. **Restore**: This button restores all `*.cfg` files from the backup you made, overwriting existing `*.cfg` files in ATC with the backed-up ones.
-<br/>
 
 ### Machine States (*.hi, *.nv, *.diff, and state folders)
 Use these settings to backup machine states. Additionally, if you would like to make the arcade "your own" and reset all the machines to their original factory states so that you may conduct high score campaigns from "scratch", you can follow this procedure.
