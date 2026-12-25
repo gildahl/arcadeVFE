@@ -1,4 +1,4 @@
-# arcadeVFE for ATC 1.2.2
+# arcadeVFE for ATC
 ### A Virtual Arcade Front End for **Arcade Time Capsule**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
@@ -94,9 +94,12 @@ Use **arcadeVFE** to quickly install the correct roms into **Arcade Time Capsule
 2. Obtain and populate two source folders with _non-merged_ rom sets. One with roms for mame2010 (0.139) and one with roms for mame2014 (0.159). Don't forget to include the chd subfolders `\kinst` in your 2014 roms folder and `\kinst2` in your 2010 folder.
 
 **Copy the ROMS:**
-1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen.<br/>
+1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Press the **File Tools...** button, and then the **Copy...** button on the next screen.<br/>
 
-<img width="400" alt="Initial Setup - copy roms" src="https://github.com/user-attachments/assets/05058c40-aef1-44a4-925d-8141ac80b9da" /><br/>
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/2b3fdd0b-668d-41df-a1ea-fdabc39e282d" /></br>
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" />
+</br>
+
 
 2. Ensure the **ROM folder to monitor** field contains a path to the (empty) ATC roms folder on your PC.
 
@@ -104,7 +107,8 @@ Use **arcadeVFE** to quickly install the correct roms into **Arcade Time Capsule
 >  _If you press the **Audit ROMs...** button now, while the folder is still empty, you can get a list of all roms required by ATC and their **MAME** versions._
 3. Press the **Copy Roms...** button.<br/>
 
-<img width="200" height="165" alt="Copy Roms" src="https://github.com/user-attachments/assets/f18ad5f6-8d6b-4573-8d55-2adb496d7a57" /><br/>
+<img width="244" height="148" alt="image" src="https://github.com/user-attachments/assets/23f446b9-2633-44d8-b559-1aa8f2fe7f60" />
+<br/>
 
 4. Choose `2010` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 2010 roms, select it, and perform the copy operation when prompted. 
 5. Choose `2014` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 2014 roms, select it, and perform the copy operation when prompted.
@@ -156,7 +160,8 @@ ROM Monitor:
 ------------
 To setup a new rom to be monitored, choose `ROM Monitor` from the **Device List** list in the **Settings** screen.<br/>
 
-<img width="300" alt="ROM Monitor mode" src="https://github.com/user-attachments/assets/b8ea6ba6-1594-4287-a607-58fdfee51053" /><br/>
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/f2d8f53a-7c39-4ae0-81a1-367f6d7da594" />
+<br/>
 
 Next, choose a rom from the **Choose ROM** list and then use the **Profile** and **Command** fields to configure the specific commands that should execute when that game is loaded. Finally, press the **Assign ROM** button to add your defined command(s) to the **Action List**. 
 
@@ -172,8 +177,8 @@ Buttons and Key Presses:
 ------------------------
 To setup a manual action that will run upon a particular button or key press, Choose `Keyboard` or one of the game controllers from the **Device List** in the Settings screen.<br/>
 
-<img width="300" height="134" alt="Keyboard mode" src="https://github.com/user-attachments/assets/14204222-5ac0-4e51-9a0f-571b206f9286" /><br/>
-<img width="300" height="131" alt="Controller mode" src="https://github.com/user-attachments/assets/d7dc9011-4d00-4bd1-a305-815f93e4dfa7" /><br/>
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/af481711-4e4c-41dc-8d6d-7aaf5495895f" /><br/>
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/45303b64-ca64-41c3-ac4e-e152a8addbce" /><br/>
 
 Next, configure a keypress or GameInfo navigation action, or use the **Profile** and **Command** fields below to configure one or more a command line actions that will execute when the button or key is pressed. Finally, press the **Assign** button to choose the actual button or key you want to assign to the action and add it to the **Actions List**.
 
@@ -203,7 +208,8 @@ How to Configure Command-Line Actions
 
 For example, if the profile is `C:\Ultrastik\Profiles\4-way.ugc` and the command line template is `C:\Program Files (x86)\UltraMap\UltraMap.exe "[profile_full_name]"`, then upon pressing the **Assign** button, the command line that will be assigned to the action will be `"C:\Program Files(x86)\UltraMap\UltraMap.exe" "C:\UltraStik\Profiles\4-way.ugc"`. If only the profile's file name is needed, then the command line template should be changed to `C:\UltraMap\UltraMap.exe [profile_name]`. If the command line template has no field tags, then the command line will be used verbatim with no insertions. 
 
-<img width="800" alt="Command Actions" src="https://github.com/user-attachments/assets/a001d3e0-3c3d-4bb7-958f-d629ffe989c7" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/925bafb6-67e8-44ae-9509-230871aee4e7" />
+
 
 Additional Notes:
 -----------------
@@ -229,7 +235,7 @@ When you complete the table, press the **Save list** button to save it.  It will
 * `>vfe.exe "Arcade Controller"` or
 * `>vfe.exe "Gamepad"`<br/>
 
-<img width="860" height="281" alt="Action List" src="https://github.com/user-attachments/assets/db89aeeb-87fa-4b25-8cd2-1c43ab11cf89" /><br/>
+<img width="867" height="267" alt="image" src="https://github.com/user-attachments/assets/93608917-f58b-4ffa-bc98-a1e27b563b20" /><br/>
 
 ## The Action list table contains the following columns:
 
@@ -277,7 +283,7 @@ User Preferences
 ================
 These options allow the user to make adjustments to certain features.
 
-<img width="500" alt="User Preferences" src="https://github.com/user-attachments/assets/fe488cbf-5da3-44be-ab47-995e2ed712af" /><br/>
+<img width="513" alt="image" src="https://github.com/user-attachments/assets/7a964079-7451-418a-a247-8859f7d5114f" /><br/>
 
 ### Monitor only when the arcade is running
 This is a recommended setting for most use cases (and required for the **Run RawAccel** and **Use GameInfo Overlay** options). Turning this off is mainly intended for testing and can cause side-effects in other applications. Note that you will need to exit and restart **arcadeVFE** if you change this setting.
@@ -311,7 +317,7 @@ File Tools
 ============
 Within the **Initial Setup** dialog there is a button called **File Tools...** that will permit you to perform several file related backup, restore, and utility functions. Note that all backups are made to the `.\Arcade\Arcade Time Capsule *\Backup` folder. Also note that the VFE file toos are designed to work only with _non-merged_ rom sets.
 
-<img width="500" alt="File tools" src="https://github.com/user-attachments/assets/91080f03-24a8-469d-b042-914351f17a51" /><br/>
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/151e3335-a469-4cda-92b4-803c62706a60" /><br/>
 
 ### ROM Files (*.zip)
 Use the buttons in this group to backup, restore, [copy](#Copy-ROMs-to-ATC), and audit all ATC rom files.
