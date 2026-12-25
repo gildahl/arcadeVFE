@@ -1,5 +1,5 @@
 # arcadeVFE for ATC
-### A Virtual Arcade Front End for **Arcade Time Capsule**
+### A Virtual Arcade Front End for **Arcade Time Capsule 4.0**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
 Versions
@@ -7,11 +7,6 @@ Versions
 If using **ATC** 4.0, please use **arcadeVFE** 1.4 or higher (coming soon).
 
 If using **ATC** 3.6, please use **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
-
-Prerequisties
-=============
-* **Arcade Time Capsule 4.0** (ATC) installed to a folder with read/write access.
-* ROMs for **ATC** must be in .zip files. They may not be in folders or compressed in a different form such as 7z. If you currently have rom files in folders or 7z format, they must be converted into .zip files and the previous files removed. These roms may be installed manually or you may use the [**ROM Copy**](#Copy-ROMs-to-ATC) feature of arcadeVFE to assist in copying these from sets you have.
 
 Summary
 =======
@@ -23,11 +18,10 @@ To this end, **arcadeVFE** includes these features:
 * A detailed [game information overlay](#GameInfo) that can be viewed in VR using one's favorite desktop portal.
 * Ability to browse high score leaderboards for supported games, as well as a [**MARQUEE Scorecard**](#MARQUEE-Scorecard-Entry) high score editor permitting entry of high scores for **all** games in the arcade, along with taking screenshots of those scores.
 * File management tools allowing you to back-up and restore ATC rom files, controller configuration files and machine state files, for recovery, resets, or experimentation.
-* A directory of all machines in ATC, making it easy to locate your favorite machines in the virtual arcade.
+* A location directory of all machines in ATC, making it easy to locate your favorite machines in the virtual arcade.
 * A rom copy feature that can simplify installation of the correct roms into **Arcade Time Capsule**.
 * Identification of missing roms to help determine whether your rom set is complete.
-* Manual execution of command line actions whenever a particular keyboard key or game controller button is pressed.
-* Mapping of controller buttons to keyboard keys in order to, for example, better facilitate access to the **MAME** tab configuration menus, or player height adjustment while in VR.
+* The ability to bind command line operations to keyboard or game controller buttons.
 * Voice notification of game control layout changes.
 * Automatically run [**RawAccel**](https://github.com/RawAccelOfficial/rawaccel) if you need it.
 
@@ -55,7 +49,7 @@ To install arcadeVFE 1.4, follow these four steps:
 
 2. Run the installer and follow the prompts.
 3. At the end of the install, accept the option to launch **arcadeVFE**.
-4. In the **Initial Setup Dialog** that follows, enter ATC's rom folder in the bottom field and your initials in the **Player Initials** field, then press **Apply**.<br/>
+4. In the **Initial Setup Dialog** that follows, enter ATC's root rom folder in the bottom field and your initials in the **Player Initials** field, then press **Apply**.<br/>
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/7e59fda8-308a-4af2-a3ef-2b6c4c35decc" /><br/>
 
@@ -66,14 +60,12 @@ Before pressing **Close** to complete the installation, you may wish to press **
 If you are new to ATC and have not yet installed any roms, you may wish to refer to the next section, [Copy ROMs to ATC](#Copy-ROMs-to-ATC) for a streamlined method of doing this.
 
 >[!NOTE]
-> * If you are already running version 1.2.0 through 1.2.2, just install version 1.2.2.1 to the same folder and you will be automatically upgraded. 
-> * If you are running version 1.2.2.1 or earlier, you should completely un must install version 1.4 a new folder. 
-> * arcadeVFE has only been tested with ATC 3.6; however, if you wish to try it with other arcade software, you may chose the **Other** option in the **Initial Setup Dialog** under **Choose your arcade software**, though some features are disabled in this mode. There are also no guarantees on how well it will work, but feel free to report your findings.
+> * If you are already running **arcadeVFE** version 1.2.0.0 through 1.2.2.1, the installer will automatically upgrade you to version 1.4. Do note, however, that version 1.4 is NOT backwards compatible with ATC 3.6. It will only work with ATC 4.0.
 
 Quick Tour
 ==========
 Once you close the **Initial Setup** dialog, you will be taken directly to the **Settings** dialog. To confirm proper installation, take a quick tour by performing these actions: 
-1. Select a game from the **Choose ROM** list on the top right. You should see its location in the arcade directly beneath. If the same machine has multiple locations, the one at the "newest" floor will normally be shown. If a position is given, it is always listed from left to right as you stand in front of a row (i.e. facing the machines in that row). If you should wish to edit these locations, check the **Edit** checkbox to enable the controls.
+1. Select a game from the **Choose ROM** list on the top right. You should see its location in the arcade directly beneath. If the same machine has multiple locations, the one at the recently added floor will normally be shown. If a position is given, it is always listed from left to right as you stand in front of a row (i.e. facing the machines in that row). If you should wish to edit these locations, check the **Edit** checkbox to enable the controls.
 2. With a game selected, press the **Preview GameInfo...** button at the bottom of the dialog. This will display game information that you can navigate through using the left and right arrow buttons. To Exit use the `Escape` key.
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/d31f61e2-95e2-4b70-a615-20dc0162749c" /><br/>
@@ -87,32 +79,36 @@ Note that in the future, whenever you start **arcadeVFE**, you will see nothing 
 
 Copy ROMs to ATC
 ================
-Use **arcadeVFE** to quickly install the correct roms into **Arcade Time Capsule**, and verify them. 
+You may use **arcadeVFE** to make it a little easier to copy your roms into the appropriate **Arcade Time Capsule**, folders.
 
 **Preparation:**
-1. Ensure ATC's rom folder is empty: `\Arcade Time Capsule\Retro\VRArcade\Content\Roms`.
-2. Obtain and populate two source folders with _non-merged_ rom sets. One with roms for mame2010 (0.139) and one with roms for mame2014 (0.159). Don't forget to include the chd subfolders `\kinst` in your 2014 roms folder and `\kinst2` in your 2010 folder.
+1. Ensure all of ATC's rom folders are empty. The key folders are 0.139, 0.139u1, 0.159, 0.287.
+2. Stage roms for these versions somewhere on your computer. These roms may be _merged_ or _non-merged_ rom sets, Don't forget to include subfolders containing chd files (such as `\kinst`) in your rom folders.
+
+> [!IMPORTANT]
+> _Roms must be in separate .zip files for each game. arcadeVFE will not work correctly if roms are stored in uncompressed subfolders, or in a single large zip file, or in another compression format (such as 7z)._
 
 **Copy the ROMS:**
-1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Press the **File Tools...** button, and then the **Copy...** button on the next screen.<br/>
+1. Run arcadeVFE and go to the **Initial Setup** dialog using the button at the bottom of the **Settings** screen. Ensure the **ROM folder to monitor** field contains a path to the ATC root roms folder on your PC.
+2. Next, press the **File Tools...** button, and then the **Copy...** button on the **File Tools** screen.<br/>
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2b3fdd0b-668d-41df-a1ea-fdabc39e282d" /></br>
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" />
 </br>
 
-
-2. Ensure the **ROM folder to monitor** field contains a path to the (empty) ATC roms folder on your PC.
-
-> [!TIP]
->  _If you press the **Audit ROMs...** button now, while the folder is still empty, you can get a list of all roms required by ATC and their **MAME** versions._
-3. Press the **Copy Roms...** button.<br/>
+3. This will reveal the **Copy romset to ROM folder** dialog. It is recommended that you leave the checkbox to copy BIOS file checked, even if you are using a non-merged set.
 
 <img width="244" height="148" alt="image" src="https://github.com/user-attachments/assets/23f446b9-2633-44d8-b559-1aa8f2fe7f60" />
 <br/>
 
-4. Choose `2010` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 2010 roms, select it, and perform the copy operation when prompted. 
-5. Choose `2014` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 2014 roms, select it, and perform the copy operation when prompted.
-6. Finally, close the **Copy Roms** dialog and press the **Audit Roms** button on the **Initial Setup** dialog to confirm that your rom set is good.
+4. Choose `0.139` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.139 roms, select it, and perform the copy operation when prompted. 
+5. Choose `0.139u1` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.139u1 roms, select it, and perform the copy operation when prompted.
+6. Choose `0.159` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.159 roms, select it, and perform the copy operation when prompted.
+7. Choose `0.287` as the **ROM version**, and press the **Browse...** button. Browse to the folder containing your 0.287 roms, select it, and perform the copy operation when prompted.
+7. Finally, close the **Copy Roms** dialog and press the **Audit Roms** button on the **Initial Setup** dialog to confirm that your rom set is good.
+
+> [!TIP]
+> * There is some flexibility in the romsets you use. The folders are mainly to determine what Libretro core is used to run the ROM. If you romsets other than those listed above, just make sure you test each game to confirm that it works. 
 
 Log
 ===
@@ -292,7 +288,9 @@ This is a recommended setting for most use cases (and required for the **Run Raw
 If you have configured voice notification phrases for your actions, then this switch can control when these are heard. This checkbox has three states. When checked (the default), the voice will be heard every time a game referenced in the action table is run. When unchecked, voice notification is effectively turned off. Finally, if the checkbox is configured with the minus sign (-), then voice notification will only occur if an action was actually executed (see the **Note 2** in the [ROM Monitor](#ROM-Monitor) section above).
 
 ### Run RawAccel
-**RawAccel** is a utility that can be found on GitHub at `https://github.com/RawAccelOfficial/rawaccel`. This software may be needed to tune some trackballs to have additional sensitivity. For example, I need it to make my **Ultimarc U-Trak** trackball work correctly in **Arcade Time Capsule**. To integrate **RawAccel** with **arcadeVFE**, simply install it anywhere you like on your PC, then find the `plugins.ini` file located in the `\Config` subfolder of **arcadeVFE**, load it in an text editor like **Notepad**, and then add the path to your RawAccel folder to the `Path=` line in the `[RawAccel]` section. For example:
+**RawAccel** is a utility that can be found on GitHub at `https://github.com/RawAccelOfficial/rawaccel`. This software may be needed to tune some trackballs to have additional sensitivity. ATC version 4.0 has made some changes that make it less likely that you will need this. For example, in ATC 3.6 I needed it to make my **Ultimarc U-Trak** trackball work correctly in **Arcade Time Capsule**; however, in ATC 4.0 it is no longer needed.
+
+If you do find a need to integrate **RawAccel** with **arcadeVFE**, simply install it anywhere you like on your PC, then find the `plugins.ini` file located in the `\Config` subfolder of **arcadeVFE**, load it in an text editor like **Notepad**, and then add the path to your RawAccel folder to the `Path=` line in the `[RawAccel]` section. For example:
 
 ```
 [RawAccel]
@@ -315,14 +313,14 @@ This should remain set to 1 for ordinary use. It is recommended to only change t
 
 File Tools
 ============
-Within the **Initial Setup** dialog there is a button called **File Tools...** that will permit you to perform several file related backup, restore, and utility functions. Note that all backups are made to the `.\Arcade\Arcade Time Capsule *\Backup` folder. Also note that the VFE file toos are designed to work only with _non-merged_ rom sets.
+Within the **Initial Setup** dialog there is a button called **File Tools...** that will permit you to perform several file related backup, restore, and utility functions. Note that all backups are made to the `.\Arcade\Arcade Time Capsule *\Backup` folder. 
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/151e3335-a469-4cda-92b4-803c62706a60" /><br/>
 
-### ROM Files (*.zip)
-Use the buttons in this group to backup, restore, [copy](#Copy-ROMs-to-ATC), and audit all ATC rom files.
+### ROM Files
+Use the buttons in this group to backup, restore, [copy](#Copy-ROMs-to-ATC), and copy ATC rom files.
 
-### TAB Menu Controller Files (*.cfg)
+### TAB Menu Controller Files
 Whenever you change controller settings using the **MAME** `Tab` menu within games in ATC, these changes will be stored in `*.cfg` files inside ATC's `\Arcade Time Capsule\RetroVRArcade\Plugins\save\mame*` folders. The risk in making such changes is that as soon as you do so, your change is saved immediately, overwriting previous settings, which can sometimes take some effort to undo if you make a mistake--or sometimes you just want to make experimental changes without concern about reverting. To assist with this, within the **Initial Setup** dialog there is a button called **Config Tools...** that will permit you perform the following actions:
 
 1. **Backup**: This button backs-up all `*.cfg` files in ATC.
@@ -330,12 +328,12 @@ Whenever you change controller settings using the **MAME** `Tab` menu within gam
 3. **Delete**: This button deletes all `*.cfg` files in ATC. This has the effect of returning all games to their default settings (since ATC will regenerate them).
 4. **Patch**: This button patches all rotary games in ATC to provide the Positional Analog Inc and Dec settings with mappable values so that you can more easily configure joysticks like the GRS Ikari Warriors stick. It is recommended that you perform a backup before using this feature in case the changes aren't what you had in mind.<br/>
 
-### High Score Files (*.hi and *.nv)
-ATC comes with a set of its own high scores. These are stored in *.hi files along with the NVRAM states stored in *.nv files. If you would like to make the arcade "your own" and reset all the machines to their original factory states so that you may conduct high score campaigns from "scratch", you can follow this procedure.
+### Machine States (*.hi, *.nv, *.diff, and state folders)
+Use these settings to backup machine states. Additionally, if you would like to make the arcade "your own" and reset all the machines to their original factory states so that you may conduct high score campaigns from "scratch", you can follow this procedure.
 
-1. **Backup**: Press Backup to backup all *.hi and *.nv files in ATC.
-2. **Reset**: Press Reset to delete all *.hi and *.nv files in ATC. This will reset all machines in ATC to their original factory states. Note that this will remove all previously attained high scores, and will also make some machines (such as the Williams machines and Raiden Fighters series machines) go through their initialization processes again.
-3. **Restore**: Press this in the event that you would like to restore all *.hi and *.nv files previously backed-up.
+1. **Backup**: Press Backup to backup all state files in ATC.
+2. **Reset**: Press Reset to delete all state files in ATC. This will reset all machines in ATC to their original factory states. Note that this will remove all previously attained high scores, and will also make some machines (such as the Williams machines and Raiden Fighters series machines) go through their initialization processes again. _Note that arcadeVFE Marquee High Scores are NOT reset_
+3. **Restore**: Press this in the event that you would like to restore all state files previously backed-up.
 
 vfe.ini Settings
 ================
@@ -366,5 +364,3 @@ Because this software is not code-integrated with the host emulator, but relies 
 2. **arcadeVFE** pauses operation while the **Settings** screen is displayed. Therefore, if you open your arcade software while the **Setting** screen is open, **arcadeVFE** will not perform any monitoring. If this happens, close both your arcade software and **arcadeVFE**, then restart.
 
 3. **arcadeVFE** does not actively monitor for new game controllers while running. So be sure that any game controller(s) you intend to use with it are plugged in before you start the software. If you turn-on/plug-in a controller while the software is running, the controller will not be recognized until you restart the software.
-
-4. **arcadeVFE**, versions up through 1.2.2, have a bug that will prevent access to the **Settings** if there are no game controllers connected to the PC. If you run into this issue, connect at least one controller and then try again. Update: Version 1.2.2.1 will now report a proper error when this occurs.
