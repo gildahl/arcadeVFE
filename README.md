@@ -66,13 +66,14 @@ Quick Tour
 ==========
 Once you close the **Initial Setup** dialog, you will be taken directly to the **Settings** dialog. To confirm proper installation, take a quick tour by performing these actions: 
 1. Select a game from the **Choose ROM** list on the top right. You should see its location in the arcade directly beneath. If the same machine has multiple locations, the one at the recently added floor will normally be shown. If a position is given, it is always listed from left to right as you stand in front of a row (i.e. facing the machines in that row). If you should wish to edit these locations, check the **Edit** checkbox to enable the controls.
-2. With a game selected, press the **Preview GameInfo...** button at the bottom of the dialog. This will display game information that you can navigate through using the left and right arrow buttons. To Exit use the `Escape` key.
+2. If any game is missing its ROM, it will be noted as [ ROM MISSING ] next to the game name.
+3. With a game selected (even if its rom is missing), press the **Preview GameInfo...** button at the bottom of the dialog. This will display game information that you can navigate through using the left and right arrow buttons. To Exit use the `Escape` key. 
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/d31f61e2-95e2-4b70-a615-20dc0162749c" /><br/>
 
 After returning to the Settings screen, you may configure your controllers by following the instructions in the General Configuration section below.
 
-Note that in the future, whenever you start **arcadeVFE**, you will see nothing immediately on the screen (other than a splash screen), but rather it will create an icon in the Windows Tray indicating that normal background mode is active. Whenever you need to return to the **Settings** dialog, right-click on this icon and choose **Settings...**. You can also click on the **Initial Setup** button in the **Settings** screen to re-invoke the **Initial Setup** dialog to perform audits, rom copy operations or `*.cfg` file operations.
+Note that in the future, whenever you start **arcadeVFE**, you will see nothing immediately on the screen (other than a splash screen), but will appear as an icon in the Windows Tray indicating that normal background mode is active. Whenever you need to return to the **Settings** dialog, right-click on this icon and choose **Settings...**. You can also click on the **Initial Setup** button in the **Settings** screen to re-invoke the **Initial Setup** dialog to perform audits, rom copy operations or `*.cfg` file operations.
 
 > [!IMPORTANT]
 > _Remember to close the **Settings** screen before you enter your virtual arcade since **arcadeVFE** pauses normal operation while the **Settings** screen is open. If at any time you wish to exit **arcadeVFE** completely, right-click on its icon in the Windows Tray and select **Exit**._  
