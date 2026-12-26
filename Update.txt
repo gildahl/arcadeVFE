@@ -33,6 +33,7 @@ Changes:
 * Switched from hi2txt.exe to openhi2txt.exe to support extracting
   high scores from nvram and save states of "current" core games.
 * Updated history.xml and mameinfo.dat to latest 0.289 releases. 
+* Updated AHK to 2.0.35.
 * (fixed) Possible crash in scorecard due to null joystick object.
 * (fixed) Removed an extra voice call after ATC is closed.
 * (fixed) Additional minor enhancements and bug fixes throughout. 
