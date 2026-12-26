@@ -4,7 +4,7 @@
 
 Versions
 ========
-If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0).
+If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) (earlier versions of ATC not supported).
 
 If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
