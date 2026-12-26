@@ -95,11 +95,11 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2b3fdd0b-668d-41df-a1ea-fdabc39e282d" /></br>
 
-2. Then press the **Copy...** button on the **File Tools** screen.<br/>
+2. Then press the **Copy...** button on the **File Tools** dialog.<br/>
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/3e4d48d6-166d-4c20-b9a7-8192f775395c" /></br>
 
-3. This will reveal the **Copy romset to ROM folder** dialog. It is recommended that you leave the checkbox to copy BIOS file checked, even if you are using a non-merged set.
+3. This will reveal the **Copy romset into ROM folder** dialog. It is recommended that you leave the checkbox to copy BIOS file checked, even if you are using a non-merged set.
 
 <img width="244" height="148" alt="image" src="https://github.com/user-attachments/assets/23f446b9-2633-44d8-b559-1aa8f2fe7f60" />
 <br/>
