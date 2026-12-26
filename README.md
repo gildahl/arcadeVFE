@@ -53,7 +53,7 @@ To install arcadeVFE 1.4, follow these four steps:
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/7e59fda8-308a-4af2-a3ef-2b6c4c35decc" /><br/>
 
-Before pressing **Close** to complete the installation, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's configuration, high score, and rom files.
+Before pressing **Close** to complete the installation, and if you already have your roms installed, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's rom files, configuration files, and machine state files.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b986dbe3-7330-42d5-b9e4-e7b411ad5c4a" /><br/>
 
