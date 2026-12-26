@@ -1,10 +1,10 @@
 # arcadeVFE for ATC
-### A Virtual Arcade Front End for **Arcade Time Capsule 4**
+### A Virtual Arcade Front End for **Arcade Time Capsule 4.2**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
 Versions
 ========
-If using **ATC** 4.0, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) or higher.
+If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) or higher.
 
 If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
