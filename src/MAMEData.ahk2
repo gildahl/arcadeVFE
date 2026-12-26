@@ -111,7 +111,10 @@ class MAMEData
 		oMameInfo := this._oMameInfo ;array form of the mameinfo.dat file
 		szMameInfo := oMameInfo.Length
 
-		index := oInfoIndexes.Get("" . rom . "", 0)
+		;cross reference to see if rom has a normalized name
+		sAltRom := IniRead(g_sRomRefFile, "MameInfo", rom, rom)
+
+		index := oInfoIndexes.Get("" . sAltRom . "", 0)
 
 		;if an index for this rom exists, get the text.
 		if (index)

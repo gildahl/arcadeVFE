@@ -1,7 +1,7 @@
 /******************************************************************************
  * @description Settings screen for arcadeVFE
  * @file Settings.ahk2
- * @author © 2026 David G. Dahlstrom
+ * @author © 2026-2027 David G. Dahlstrom
  ******************************************************************************/
 
 /******************************************************************************
@@ -53,7 +53,7 @@ class Settings
 		local nIconButtonWidth := 40
 		local nButtonWidthBottom := 80
 
-		sSettingsTitle := "arcadeVFE " g_sCodeVersionMinor " - Settings"
+		sSettingsTitle := "arcadeVFE for ATC " g_sCodeVersionMinor " - Settings"
 
 		Settings.mMetrics.Width := 910
 		Settings.mMetrics.Height := 750
@@ -159,86 +159,86 @@ class Settings
 		iEditProfSep_Y := 27  ;Y separation between the profile edit box and the template edit box
 		iProfProfSep_Y := 67  ;Y separation between the profile edit box and the next profile edit box
 
-		gcProfileLabel := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y " w" 70 " 0x2", "Profile")
-		gcProfileEdit := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y - 3 " w" 602 " +BackgroundWhite",)
+		gcProfileLabel := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iEditProfSep_Y " w" 70 " 0x2", "Profile")
+		gcProfileEdit := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
 		gcProfileEdit.OnEvent("Change", (*) => Settings.ProfileEdit_Change())
 		gcProfileEdit.TT := "Enter a profile file and/or path to insert into the [profile_name] or`n[profile_full_name] field tag(s) of a command. If there are no field`ntags in the Command, you may leave this field blank."
 		
 		gcProfileEdit.GetPos(&ae_posX,,&ae_posW)
 		iEditOffset_X := ae_posX + ae_posW
 
-		gcProfileBrowseButton := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y - 4 " w" nIconButtonWidth)
+		gcProfileBrowseButton := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
 		gcProfileBrowseButton.OnEvent("Click", (*) => Settings.ProfileBrowseButton_Click())
 		gcProfileBrowseButton.TT := "Browse for a profile to insert into the [profile_name] or`n[profile_full_name] field tag(s) of the command."
 		GuiButtonIcon(gcProfileBrowseButton, 'imageres.dll', 206, 's16')
 
-		gcTemplateLabel := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iEditProfSep_Y " w" 70 " 0x2", "Command")
-		gcTemplateEdit := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
+		gcTemplateLabel := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y " w" 70 " 0x2", "Command")
+		gcTemplateEdit := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y - 3 " w" 602 " +BackgroundWhite",)
 		gcTemplateEdit.OnEvent("Change", (*) => Settings.TemplateEdit_Change())
 		gcTemplateEdit.TT := "A command or command line template for this action. Templates may include`nfield tags such as [profile_name] and [profile_full_name] which will be replaced`nby the contents of the Profile field.`n`n[profile_name]`          will be replaced by the filename in the Profile field`n[profile_full_name]   will be replaced by the full path and filename in the Profile field."
 
-		gcTestTemplateButton := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
+		gcTestTemplateButton := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y - 4 " w" nIconButtonWidth)
 		gcTestTemplateButton.OnEvent("Click", (*) => Settings.TestTemplateButton_Click())
 		GuiButtonIcon(gcTestTemplateButton, 'icons.dll', 32, 's16') ;gear icon
 
-		gcAddTemplateButton := guiSettings.AddButton("x" iEditOffset_X + nIconButtonWidth + 6 " y" iCmdProfOffset_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
+		gcAddTemplateButton := guiSettings.AddButton("x" iEditOffset_X + nIconButtonWidth + 6 " y" iCmdProfOffset_Y - 4 " w" nIconButtonWidth)
 		gcAddTemplateButton.OnEvent("Click", (*) => Settings.AddTemplateButton_Click())
 		gcAddTemplateButton.TT := "Add this template definition to the list. It will also`nbe added to the Command 2 and 3 lists."
 		gcAddTemplateButton.Enabled := false
 		GuiButtonIcon(gcAddTemplateButton, 'icons.dll', 127, 's16') ;add (+) icon
 
-		gcRemoveTemplateButton := guiSettings.AddButton("x" iEditOffset_X + nIconButtonWidth*2 + 8 " y" iCmdProfOffset_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
+		gcRemoveTemplateButton := guiSettings.AddButton("x" iEditOffset_X + nIconButtonWidth*2 + 8 " y" iCmdProfOffset_Y - 4 " w" nIconButtonWidth)
 		gcRemoveTemplateButton.OnEvent("Click", (*) => Settings.RemoveTemplateButton_Click())
 		gcRemoveTemplateButton.TT := "Delete this template definition from the list. It will also`nbe deleted from the Command Line 2 and 3 template lists."
 		GuiButtonIcon(gcRemoveTemplateButton, 'icons.dll', 130, 's16') ;remove (-) icon
 
-		gcProfile_2_Checkbox := guiSettings.AddCheckbox("x" 45 " y" iCmdProfOffset_Y + iProfProfSep_Y)
+		gcProfile_2_Checkbox := guiSettings.AddCheckbox("x" 43 " y" iCmdProfOffset_Y + iProfProfSep_Y)
 		gcProfile_2_Checkbox.OnEvent("Click", (*) => Settings.Profile_2_Checkbox_Click())
 		gcProfile_2_Checkbox.TT := "Check this to enable configuration of`na second command for the action."
 
-		gcProfileLabel_2 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y " w" 70 " 0x2", "Profile 2")
-		gcProfileEdit_2 := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
+		gcProfileLabel_2 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y " w" 70 " 0x2", "Profile 2")
+		gcProfileEdit_2 := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
 		gcProfileEdit_2.OnEvent("Change", (*) => Settings.ProfileEdit_2_Change())
 		gcProfileEdit_2.TT := "Enter a profile for a second command."
 
-		gcProfileBrowseButton_2 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y - 4 " w" nIconButtonWidth)
+		gcProfileBrowseButton_2 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
 		gcProfileBrowseButton_2.OnEvent("Click", (*) => Settings.ProfileBrowseButton_2_Click())
 		gcProfileBrowseButton_2.TT := "Browse for a profile to insert into the [profile_name] or`n[profile_full_name] field tag(s) of`nCommand 2."
 		GuiButtonIcon(gcProfileBrowseButton_2, 'imageres.dll', 206, 's16')
 
-		gcTemplateLabel_2 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y " w" 70 " 0x2", "Command 2")
-		gcTemplateEdit_2 := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
+		gcTemplateLabel_2 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y " w" 70 " 0x2", "Command 2")
+		gcTemplateEdit_2 := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
 		gcTemplateEdit_2.OnEvent("Change", (*) => Settings.TemplateEdit_2_Change())
 		gcTemplateEdit_2.TT := "A second command that will execute after the first."
 
-		gcTestTemplateButton_2 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y + iEditProfSep_Y - 4 " w" nIconButtonWidth)
+		gcTestTemplateButton_2 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y - 4 " w" nIconButtonWidth)
 		gcTestTemplateButton_2.OnEvent("Click", (*) => Settings.TestTemplateButton_2_Click())
 		gcTestTemplateButton_2.Enabled := false
 		GuiButtonIcon(gcTestTemplateButton_2, 'icons.dll', 32, 's16') ;gear icon
 
 		gcProfileLabel_2.Enabled := gcProfileEdit_2.Enabled := gcProfileBrowseButton_2.Enabled := gcTemplateLabel_2.Enabled := gcTemplateEdit_2.Enabled := false
 
-		gcProfile_3_Checkbox := guiSettings.AddCheckbox("x" 45 " y" iCmdProfOffset_Y + iProfProfSep_Y*2)
+		gcProfile_3_Checkbox := guiSettings.AddCheckbox("x" 43 " y" iCmdProfOffset_Y + iProfProfSep_Y*2)
 		gcProfile_3_Checkbox.OnEvent("Click", (*) => Settings.Profile_3_Checkbox_Click())
 		gcProfile_3_Checkbox.TT := "Check this to enable configuration of`na third command for the action."
 		gcProfile_3_Checkbox.Enabled := false
 
-		gcProfileLabel_3 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 " w" 70 " 0x2", "Profile 3")
-		gcProfileEdit_3 := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 - 3 " w" 602 " +BackgroundWhite",)
+		gcProfileLabel_3 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y " w" 70 " 0x2", "Profile 3")
+		gcProfileEdit_3 := guiSettings.AddEdit("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite",)
 		gcProfileEdit_3.OnEvent("Change", (*) => Settings.ProfileEdit_3_Change())
 		gcProfileEdit_3.TT := "Enter a profile for a third command."
 
-		gcProfileBrowseButton_3 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y*2 - 4 " w" nIconButtonWidth)
+		gcProfileBrowseButton_3 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y - 4 " w" nIconButtonWidth)
 		gcProfileBrowseButton_3.OnEvent("Click", (*) => Settings.ProfileBrowseButton_3_Click())
 		gcProfileBrowseButton_3.TT := "Browse for a profile to insert into the [profile_name] or`n[profile_full_name] field tag(s) of`nthe Command Line 3 template."
 		GuiButtonIcon(gcProfileBrowseButton_3, 'imageres.dll', 206, 's16')
 
-		gcTemplateLabel_3 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y " w" 70 " 0x2", "Command 3")
-		gcTemplateEdit_3 := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y - 3 " w" 602 " +BackgroundWhite")
+		gcTemplateLabel_3 := guiSettings.AddText("x" iCmdLabelOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 " w" 70 " 0x2", "Command 3")
+		gcTemplateEdit_3 := guiSettings.AddComboBox("x" iCmdEditOffset_X " y" iCmdProfOffset_Y + iProfProfSep_Y*2 - 3 " w" 602 " +BackgroundWhite")
 		gcTemplateEdit_3.OnEvent("Change", (*) => Settings.TemplateEdit_3_Change())
 		gcTemplateEdit_3.TT := "A third command that will execute after the second."
 
-		gcTestTemplateButton_3 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y*2 + iEditProfSep_Y - 4 " w" nIconButtonWidth)
+		gcTestTemplateButton_3 := guiSettings.AddButton("x" iEditOffset_X + 4 " y" iCmdProfOffset_Y + iProfProfSep_Y*2 - 4 " w" nIconButtonWidth)
 		gcTestTemplateButton_3.OnEvent("Click", (*) => Settings.TestTemplateButton_3_Click())
 		gcTestTemplateButton_3.Enabled := false
 		GuiButtonIcon(gcTestTemplateButton_3, 'icons.dll', 32, 's16') ;gear icon
@@ -281,6 +281,7 @@ class Settings
 		gcListView := guiSettings.AddListView("-Multi" " r" 10 " x" 30 " y" ab_posY + ab_posH + 8 " w" Settings.mMetrics.Width - 30*2 " Grid", ["Device", "Action", "Sequence", "Voice Phrase", "", "Command", "", "Command 2", "", "", "", "", "Command 3"])
 		fListView_ItemSelect := Settings.ListView_ItemSelect.Bind()
 		gcListView.OnEvent("ItemSelect", fListView_ItemSelect)
+		gcListView.OnEvent("DoubleClick", (*) => Settings.CopyAction_Click())
 		Settings.ResizeColumns()
 
 		gcListView.GetPos(&lv_posX, &lv_posY, &lv_posW, &lv_posH)
@@ -398,7 +399,8 @@ class Settings
 		}
 
 		gcSettingsMessageLabel := guiSettings.AddText("x" Settings.mMetrics.Width - 340 " y" iLVBaseOffset_Y2 " w" 300, "  Operation is currently **PAUSED**. Close this dialog when`nyou have completed configuration to begin active monitoring.")
-		
+		gcSettingsMessageLabel.SetFont("cRed")
+
 		gcViewGameInfoButton := guiSettings.AddButton("x" Settings.mMetrics.Width - nButtonWidthBottom*4 - 45 " y" 685 " w" nButtonWidthBottom " h" 40, "Preview`n   GameInfo...")
 		gcViewGameInfoButton.OnEvent("Click", (*) => Settings.ViewGameInfoButton_Click())
 		gcViewGameInfoButton.TT := "Preview GameInfo for the selected game. Use left and right arrow`nkeyboard keys to navigate and Escape to exit.`n`nNote that when you use the GameInfo Overlay during gameplay`n(rather than this Settings dialog), monitor 1 will always be used`nand navigation will use the keys or buttons specified in the Action List."
@@ -534,26 +536,29 @@ class Settings
 							{
 								oJoystick := GetJoystick(evt.jdevice.which)
 
-								if (fJoyRepeater)
-									SetTimer(fJoyRepeater, 0)
-
-								Switch sDirection		
+								if (oJoystick)
 								{
-									Case "Right":
-										Scorecard.HighScoreNavigate("r")									
-										fJoyRepeater := JoyRightRepeater.Bind(oJoystick)						
-									Case "Left":
-										Scorecard.HighScoreNavigate("l")										
-										fJoyRepeater := JoyLeftRepeater.Bind(oJoystick)
-									Case "Up":
-										Scorecard.HighScoreNavigate("u")
-										fJoyRepeater := JoyUpRepeater.Bind(oJoystick)
-									Case "Down":
-										Scorecard.HighScoreNavigate("d")
-										fJoyRepeater := JoyDownRepeater.Bind(oJoystick)
-								}
+									if (fJoyRepeater)
+										SetTimer(fJoyRepeater, 0)
 
-								SetTimer(fJoyRepeater, 200)
+									Switch sDirection		
+									{
+										Case "Right":
+											Scorecard.HighScoreNavigate("r")									
+											fJoyRepeater := JoyRightRepeater.Bind(oJoystick)						
+										Case "Left":
+											Scorecard.HighScoreNavigate("l")										
+											fJoyRepeater := JoyLeftRepeater.Bind(oJoystick)
+										Case "Up":
+											Scorecard.HighScoreNavigate("u")
+											fJoyRepeater := JoyUpRepeater.Bind(oJoystick)
+										Case "Down":
+											Scorecard.HighScoreNavigate("d")
+											fJoyRepeater := JoyDownRepeater.Bind(oJoystick)
+									}
+
+									SetTimer(fJoyRepeater, 200)
+								}
 							}
 						}
 
@@ -859,16 +864,18 @@ class Settings
 	}
 
 	/**
-	 * Fills the ROM list with game names. Uses the Game.xml file to obtain
-	 * the full names of the games represented by the roms. If there is a duplicate name
-	 * (as could happen if roms with multiple versions are loaded), the rom name will
-	 * be appended to the name.
+	 * Fills the ROM list with game names. Uses the roms as the primary source, and then
+	 * the Game.xml file to obtain the full names of the games represented by the roms.
+	 * If there is a duplicate name (as could happen if roms with multiple versions are 
+	 * loaded), the rom name will be appended to the name.
 	 */
 	static FillRomList()
 	{
 		global g_mRomsByName := Map()
 		aGameList := Array()      ;the gamelist to be assigned to the list control
 		sGameList := ""           ;used to sort the list
+		aAuditList := Array()     ;array used to check for missing games
+
 		gcROMDropDown.Delete()    ;make sure dropdown control is empty
 		g_mRomsByName["[Default]"] := "[Default]"
 		g_mRomsByName[TWO_WAY_H] := TWO_WAY_H
@@ -876,16 +883,19 @@ class Settings
 		g_mRomsByName[FOUR_WAY] := FOUR_WAY
 		g_mRomsByName[EIGHT_WAY] := EIGHT_WAY
 		g_mRomsByName[ANALOG] := ANALOG
+		g_mRomsByName[BUTTONS] := BUTTONS
 		g_mRomsByName[DUAL] := DUAL
 		g_mRomsByName[DIAGONAL] := DIAGONAL
+		g_mRomsByName[LIGHTGUN] := LIGHTGUN
 		g_mRomsByName[ROTARY] := ROTARY
 		g_mRomsByName[SPINNER] := SPINNER
+		g_mRomsByName[WHEEL] := WHEEL
 		g_mRomsByName[TRACKBALL] := TRACKBALL
 
 		;Loop through all the rom files. These must have a *.zip extension
-		Loop Files g_sROMMonitorFolder "\*.zip"
+		Loop Files g_sROMMonitorFolder "\*.zip", "R"
 		{
-			SplitPath(A_LoopFileName,,,, &OutNameNoExt)
+			SplitPath(A_LoopFileName,&OutDir,,,&OutNameNoExt)
 
 			;Filter using the current arcade's audit list if available,
 			;otherwise assume all roms in the folder are potentially valid
@@ -894,6 +904,11 @@ class Settings
 				if (!g_oArcadeRomList.Has(OutNameNoExt))
 					continue
 			}
+
+			;Override the version in the arcade rom list with the folder the rom is actually in
+			sDir := SubStr(A_LoopFileDir, InStr(A_LoopFileDir, "\",, -1)+1)
+			sDir := sDir == "roms" ? "daphne" : sDir
+			g_oArcadeRomList[OutNameNoExt]["Romset"] := sDir
 
 			oGameInfo := ReadListXML.GetXMLMetaInfo(g_sGamesXMLFile, OutNameNoExt)
 			
@@ -910,11 +925,36 @@ class Settings
 					sGameList := sGameList oGameInfo["description"] "`n"
 				}
 			}
+
+			aAuditList.Push(OutNameNoExt)
+		}
+
+		;Now add any missing games to the list	
+		for sGame, oRomInfo in g_oArcadeRomList
+		{
+			if (!IsValueInArray(aAuditList, sGame))
+			{
+				oGameInfo := ReadListXML.GetXMLMetaInfo(g_sGamesXMLFile, sGame)
+			
+				if (oGameInfo)
+				{
+					if (g_mRomsByName.Has(oGameInfo["description"]))
+					{
+						g_mRomsByName[oGameInfo["description"] " (" sGame ") [ ROM MISSING ]"] := sGame ;duplicate, so add the rom name to make it unique
+						sGameList := sGameList oGameInfo["description"] " (" sGame ") [ ROM MISSING ]`n"
+					}
+					else
+					{
+						g_mRomsByName[oGameInfo["description"] " [ ROM MISSING]"] := sGame
+						sGameList := sGameList oGameInfo["description"] " [ ROM MISSING]`n"
+					}
+				}
+			}
 		}
 
 		sGameList := Sort(sGameList)            ;sort the list by game name
 		sGameList := sGameList, "`n"      
-		sGameList := "[Default]`n" TWO_WAY_H "`n" TWO_WAY_V "`n" FOUR_WAY "`n" EIGHT_WAY "`n" ANALOG "`n" DUAL "`n" DIAGONAL "`n" ROTARY "`n" SPINNER "`n" TRACKBALL "`n" sGameList    ;make sure "[Default]" is at the top of the list
+		sGameList := "[Default]`n" TWO_WAY_H "`n" TWO_WAY_V "`n" FOUR_WAY "`n" EIGHT_WAY "`n" ANALOG "`n" BUTTONS "`n" DUAL "`n" DIAGONAL "`n" LIGHTGUN "`n" ROTARY "`n" SPINNER "`n" WHEEL "`n" TRACKBALL "`n" sGameList    ;make sure "[Default]" is at the top of the list
 		sGameList := Trim(sGameList, "`n")
 		aGameList := StrSplit(sGameList, "`n")
 
@@ -1436,7 +1476,7 @@ class Settings
 			try {
 				Switch gcListView.GetText(iRow, Settings.ACTION)
 				{
-					Case "[Default]", TWO_WAY_H, TWO_WAY_V, FOUR_WAY, EIGHT_WAY, ANALOG, DUAL, DIAGONAL, ROTARY, SPINNER, TRACKBALL:
+					Case "[Default]", TWO_WAY_H, TWO_WAY_V, FOUR_WAY, EIGHT_WAY, ANALOG, BUTTONS, DUAL, DIAGONAL, LIGHTGUN, ROTARY, SPINNER, WHEEL, TRACKBALL:
 						sGame := gcListView.GetText(iRow, Settings.ACTION)
 					default: 
 						sGame := ReadListXML.GetXMLMetaInfo(g_sGamesXMLFile, gcListView.GetText(iRow, Settings.ACTION))["description"]
@@ -1466,7 +1506,7 @@ class Settings
 			gcSendKey_Radio.Value := 1
 		}
 		;handle case where action is a GameInfo Navigation action
-		else if (gcListView.GetText(iRow, Settings.DEVICE) != "ROM Monitor" && InStr(gcListView.GetText(iRow, Settings.COMMAND), "GameInfo Navigation:"))
+		else if (gcListView.GetText(iRow, Settings.DEVICE) != "ROM Monitor" && (InStr(gcListView.GetText(iRow, Settings.COMMAND), "Scorecard: {") || InStr(gcListView.GetText(iRow, Settings.COMMAND), "General: {")))
 		{   
 			iStartPos := InStr(gcListView.GetText(iRow, Settings.COMMAND), "{") + 1 
 			iEndPos := InStr(gcListView.GetText(iRow, Settings.COMMAND), "}")
@@ -1577,12 +1617,34 @@ class Settings
 	{
 		Settings.RadioButtonStateUpdate()
 		gcSendKey_Radio.Value := true
+
+		;Look for an action list match
+		Loop gcListView.GetCount()
+		{
+			if (gcListView.GetText(A_Index, Settings.DEVICE) == gcDevices.Text && gcListView.GetText(A_Index, Settings.COMMAND) == "Send Keypress: {" gcSendKey_ComboBox.text "}")
+			{
+				gcListView.Modify(A_Index, "+Select")
+				gcListView.Modify(A_Index, "Vis")
+				break
+			}
+		}
 	}
 
 	static GameInfo_ComboBox_Change(*)
 	{
 		Settings.RadioButtonStateUpdate()
 		gcGameInfo_Radio.Value := true
+
+		;Look for an action list match
+		Loop gcListView.GetCount()
+		{
+			if (gcListView.GetText(A_Index, Settings.DEVICE) == gcDevices.Text && gcListView.GetText(A_Index, Settings.COMMAND) == gcGameInfo_ComboBox.text)
+			{
+				gcListView.Modify(A_Index, "+Select")
+				gcListView.Modify(A_Index, "Vis")
+				break
+			}
+		}
 	}
 
 	static ProfileBrowseButton_Click(*)
@@ -2201,7 +2263,7 @@ class Settings
 
 	static SetRomInfo()
 	{
-		sYear := sManufacturer := sRom := sVersion := ""
+		sYear := sManufacturer := sRom := sControl := sVersion := ""
 		Settings.bIsRom := false
 
 		if (g_sArcadeString == "Other") 
@@ -2213,15 +2275,16 @@ class Settings
 			for sRom, mInfo in g_oArcadeRomList {
 				if (sRom == g_mRomsByName[gcROMDropDown.Text])
 				{
-					ver := mInfo["MAMEVersion"] == "2010" ? "MAME 2010 (0.139)" : "MAME 2014 (0.159)"
+					ver := "Romset: " mInfo["Romset"]
 					gcROMDropDownMAMEVersion.Text := ver
+					break
 				}
 			}
 		}
 
 		Switch gcROMDropDown.Text
 		{
-			Case "[Default]", TWO_WAY_H, TWO_WAY_V, FOUR_WAY, EIGHT_WAY, ANALOG, DUAL, DIAGONAL, ROTARY, SPINNER, TRACKBALL:
+			Case "[Default]", TWO_WAY_H, TWO_WAY_V, FOUR_WAY, EIGHT_WAY, ANALOG, BUTTONS, DUAL, DIAGONAL, LIGHTGUN, ROTARY, SPINNER, WHEEL, TRACKBALL:
 				gcROMDropDownGameInfo.Text := ""
 		}
 
@@ -2262,25 +2325,33 @@ class Settings
 			Case ANALOG:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "analog joystick games"
+			Case BUTTONS:
+				gcROMDropDownGameRom.Text := ""
+				gcROMDropDownController.Text := "button-only games"
 			Case DUAL:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "dual joystick games"
 			Case DIAGONAL:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "4-way diagonal joystick games"
+			Case LIGHTGUN:
+				gcROMDropDownGameRom.Text := ""
+				gcROMDropDownController.Text := "lightgun games"
 			Case ROTARY:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "rotary joystick games"
 			Case SPINNER:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "spinner games"
+			Case WHEEL:
+				gcROMDropDownGameRom.Text := ""
+				gcROMDropDownController.Text := "steering wheel games"
 			Case TRACKBALL:
 				gcROMDropDownGameRom.Text := ""
 				gcROMDropDownController.Text := "trackball games"
 			default: 
 				Settings.bIsRom := true
 				gcROMDropDownGameRom.Text := sRom == "" ? sRom : sRom ".zip"
-				sControl := ""
 				try sControl := IniRead(g_sControlsIniFile, "Controls", sRom)
 				gcROMDropDownController.Text := sControl
 		}
@@ -2290,6 +2361,55 @@ class Settings
 		gcEnterHighScoreButton.Enabled := gcViewGameInfoButton.Enabled := Settings.bIsRom ? true : false
 	
 		Settings.SetLocationInfoVisiblity(!InStr(sRom,"["))
+
+		;Select an Action List rule that corresponds to the selected item
+		bFound := false
+
+		;Look for an exact rom match
+		Loop gcListView.GetCount()
+		{
+			if (gcListView.GetText(A_Index, Settings.ACTION) == sRom)
+			{
+				gcListView.Modify(A_Index, "+Select")
+				gcListView.Modify(A_Index, "Vis")
+				bFound := true
+				break
+			}
+		}
+
+		;If no match, select the group rule corresponding to the item's control scheme if it exists
+		if (!bFound)
+		{
+			sAction := GetGroupAction(sControl)
+			sAction := sAction ? sAction : DEFAULT
+
+			Loop gcListView.GetCount()
+			{				
+				comp := gcListView.GetText(A_Index, 2)
+				if (gcListView.GetText(A_Index, 2) == sAction)
+				{
+					gcListView.Modify(A_Index, "+Select")
+					gcListView.Modify(A_Index, "Vis")
+					bFound := true
+					break
+				}
+			}
+		}
+
+		;If still no match select the default rule if it exists
+		if (!bFound)
+		{
+			Loop gcListView.GetCount()
+			{				
+				comp := gcListView.GetText(A_Index, 2)
+				if (gcListView.GetText(A_Index, 2) == DEFAULT)
+				{
+					gcListView.Modify(A_Index, "+Select")
+					gcListView.Modify(A_Index, "Vis")
+					break
+				}
+			}
+		}
 
 		if (g_sArcadeString != "Other")
 		{

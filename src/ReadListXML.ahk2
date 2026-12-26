@@ -11,6 +11,7 @@
 ************************************************************************/
 
 #Requires AutoHotkey v2.0
+#include Log.ahk2
 
 /*
 *  Static class that reads a truncated MAME ListXML file called Games.xml in order to obtain

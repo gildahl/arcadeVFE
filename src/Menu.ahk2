@@ -69,17 +69,17 @@ class TrayMenu
 		if (WinExist("About arcadeVFE"))
 			return
 
-		sAboutTitle := "About arcadeVFE " g_sCodeVersionMinor
+		sAboutTitle := "About arcadeVFE for ATC " g_sCodeVersionMinor
 
 		mAbout := Map()
-		mAbout.Width := 270
+		mAbout.Width := 280
 		mAbout.Height := 120
 		mAbout.X := Round((A_ScreenWidth / 2) - (mAbout.Width / 2))
 		mAbout.Y := Round((A_ScreenHeight / 2) - (mAbout.Height / 2))
 
 		guiAbout := Gui("-MaximizeBox -MinimizeBox", sAboutTitle) 
 		guiAbout.AddPicture("x" 10 " y" 0 " h" 90 " w" 90, g_sVFEImageFile)
-		guiAbout.AddText("x" 110 " y" 10, "arcadeVFE`nThe Virtual Arcade Front End`nVersion " CodeVersion "`n`n© 2026 David G. Dahlstrom")
+		guiAbout.AddText("x" 110 " y" 10, "arcadeVFE for ATC`nThe Virtual Arcade Front End`nVersion " CodeVersion "`n`n© 2026-2027 David G. Dahlstrom")
 		gcAboutExitButton := guiAbout.AddButton("Default W" 50, "OK")
 		gcAboutExitButton.OnEvent("Click", About_Close)
 

@@ -4,49 +4,87 @@
  * @author © 2025 David G. Dahlstrom
   ****************************************************************************/
 
-;Target:  "Arcade Time Capsule 3.6.Romlist.json"
+;Target:  "Arcade Time Capsule 3.6.Roms.json"
 
 #Requires AutoHotkey v2.0
 
 #include ..\JSON.ahk
+#include ..\Utility.ahk2
 
 sROMFolder := "D:\Stand Alone\Arcade Time Capsule\RetroVRArcade\Content\Roms"
-sDestinationFile := "E:\Development\Projects\arcadeVFE\src\Audit\!Arcade Time Capsule 3.6.Romlist.json.json"
-a2014RomList := ["batsugun","bbakraid","blazstar","ddp2","ddpdfk","deathsml","dmnfrnt","dogyuun","espgal","espgal2","futari15","gground","ibarablk","indytemp","invaders","ket","kinst","mmpork","moomesa","mslug","mushisam","nibbler","outzone","preisle2","raiden2","roadrunn","xexexj","xmultipl"]
+sDestinationFile := "E:\Development\Projects\arcadeVFE\src\Arcade\!Arcade Time Capsule 4.0.Roms.json"
+sATCRomlist := "E:\Development\Projects\arcadeVFE\src\Utilities\ROM List 4.0.csv"
 
 mRoms := Map()
+aBios := ["atarisy1", "bsmt2000", "cchip", "coh1000a", "coh1000t", "hd44780", "jvs13551", "midcsd", "midssio", "mie", "model1io", "model1io2", "namco51", "namco52", "namco53", "namco54", "namcoc65", "namcoc68", "namcoc71", "namcoc75", "namco_tssio", "naomi", "pgm", "playch10", "segabill", "stvbios", "tms320c31", "tms320c32", "ym2413", "neogeo", "naomigd", "tms32032"]
+aCHD := ["area51", "carnevil", "jdredd", "kinst", "kinst2", "maxforce", "redearth"]
 
-Loop Files sROMFolder "\*.zip"
+;Uncomment this code to create a rom list
+;Bios list extraction
+/*
+sDestinationFile := "E:\Development\Projects\arcadeVFE\src\Arcade\!Arcade Time Capsule 4.0.Bios.json"
+mRoms := Map()
+mRoms["Bios"] := aBios
+WriteROMList()
+ExitApp
+*/
+;************************
+
+;missing: hd44780
+/*
+mBios := Map()
+mbios["btoads"] := Array("bsmt2000")
+mbios["indytemp"] := Array("atarisys1")
+mbios["jdredd"] := Array("coh1000a")
+mbios["marble"] := Array("atarisys1")
+mbios["opwolf"] := Array("cchip")
+mbios["policetr"] := Array("bsmt2000")
+mbios["raystorm"] := Array("coh1000t")
+mbios["rbisland"] := Array("cchip")
+mbios["roadblst"] := Array("atarisys1")
+mbios["roadrunn"] := Array("atarisys1")
+mbios["superman"] := Array("cchip")
+mbios["volfied"] := Array("cchip")
+*/
+
+mRomList := CreateRomsetMapFromATCList() ;requires comma delimited list of roms for ATC
+
+Loop Files sROMFolder "\*.zip", "R"
 {
     SplitPath(A_LoopFileName,,,,&OutNameNoExt)
 
+    if (InStr(A_LoopFileDir, "daphne")) ;skip daphne files
+        continue
+
+    if (IsValueInArray(aBios, OutNameNoExt)) ;skip bios files
+        continue
+
+    aPath := StrSplit(A_LoopFileDir, "\")
+
+    ;sRomset := aPath[aPath.Length] ;to use the romset on local machine
+    sRomset :=  mRomList[OutNameNoExt] ;to use the "official" romset;
+    SCore := mRomList[OutnameNoExt]
+
     mRoms[OutNameNoExt] := Map()
-    mRoms[OutNameNoExt]["MAMEVersion"] := GetMameVersion(OutNameNoExt)  
-    mRoms[OutNameNoExt]["HasFolder"] := 0
-    
-    ;exceptions (important that only roms with checksums have this attribute)
-    if (OutNameNoExt == "kinst2")
-        mRoms[OutNameNoExt]["Checksum"] := "2563b089b316f2c8636d78af661ac656"
+    mRoms[OutNameNoExt]["Romset"] := sRomset
+    mRoms[OUtNameNoExt]["Core"] := sCore
+    mRoms[OutNameNoExt]["HasCHD"] := IsValueInArray(aCHD, OutNameNoExt) ? 1 : 0
+
+    ;if (mbios.Has(OutNameNoExt))
+    ;    mRoms[OutNameNoExt]["Bios"] := mbios[OutNameNoExt]
 }
 
-Loop Files sROMFolder "\*", "D"
-{ 
-    SplitPath(A_LoopFileName,,,,&OutNameNoExt)
-    mRoms[OutNameNoExt]["HasFolder"] := "1"
-}
+;Manually add the two Daphne roms
+mRoms["ace"] := Map()
+mRoms["ace"]["Romset"] := "daphne"  
+mRoms["ace"]["HasCHD"] := 0
+
+mRoms["lair"] := Map()
+mRoms["lair"]["Romset"] := "daphne"  
+mRoms["lair"]["HasCHD"] := 0
 
 WriteROMList()
 
-GetMameVersion(sRom)
-{
-    for i, r in a2014RomList
-    {
-        if (r == sRom)
-            return "2014"
-    }
-
-    return "2010"
-}
 
 WriteROMList()
 {
@@ -58,4 +96,30 @@ WriteROMList()
     fDestinationFile.Write(sJSON)
     fDestinationFile.Close()
 
+}
+
+CreateRomsetMapFromATCList()
+{
+    mRomList := Map()
+    Loop Read sATCRomlist
+    {
+        sLine := StrSplit(A_LoopReadLine, ",")
+        sRomset := sLine[4] = "Current" ? "0.287" : sLine[4]
+        mRomList[sLine[1]] := sRomset
+    }
+
+    return mRomList
+}
+
+CreateCoreMapFromATCList()
+{
+    mRomList := Map()
+    Loop Read sATCRomlist
+    {
+        sLine := StrSplit(A_LoopReadLine, ",")
+        sRomset := sLine[5] = "Current" ? "0.287" : sLine[4]
+        mRomList[sLine[1]] := sRomset
+    }
+
+    return mRomList
 }

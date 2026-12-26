@@ -5,23 +5,52 @@
 #Requires AutoHotkey v2.0
 
 #include ..\ReadListXML.ahk2
+#include ..\JSON.ahk
 
-sAsset := "Marquee"
+sAsset := "marquee"
 
-sROMFolder := "D:\Stand Alone\Arcade Time Capsule\RetroVRArcade\Content\Roms"
+;sROMFolder := "D:\Stand Alone\Arcade Time Capsule\RetroVRArcade\Content\Roms"
 sSourceImageFolder := "E:\Development\Projects\arcadeVFE\src\Media\" sAsset
 sDestinationFolder := "E:\Development\Projects\arcadeVFE\src\GameInfo\" sAsset
 ;sLogoFolder := "E:\Development\Projects\arcadeVFE\src\Media\Logo"
 sGamesXMLFile := "E:\Development\Projects\arcadeVFE\src\GameInfo\games.xml"
+sRomList := "E:\Development\Projects\arcadeVFE\src\Arcade\Arcade Time Capsule 4.0.Roms.json"
 
-
-;MoveImages
-Loop Files sROMFolder "\*.zip"
+if (FileExist(sRomList))
 {
-    SplitPath(A_LoopFileName,,,,&OutNameNoExt)
-    try FileCopy(sSourceImageFolder "\" OutNameNoExt ".*", sDestinationFolder)
+    sJSON := FileRead(sRomList)
+    oArcadeRomList := JSON.parse(sJSON)
 }
 
+try FileDelete(sDestinationFolder "\!missing.txt")
+iMissing := 0 
+
+for sGame, oRomInfo in oArcadeRomList
+{
+    try { 
+        if (!FileExist(sDestinationFolder "\" sGame ".*"))
+            FileCopy(sSourceImageFolder "\" sGame ".png", sDestinationFolder)
+    }
+    catch {
+        oGameInfo := ReadListXML.GetXMLMetaInfo(sGamesXMLFile, sGame)
+        sDescription := ""
+        try sDescription := oGameInfo["description"]
+        FileAppend(sGame " - " sDescription "`n", sDestinationFolder "\!missing.txt")
+
+        iMissing++
+    }
+}
+
+FileAppend("Total Missing: " iMissing "`n", sDestinationFolder "\!missing.txt")
+
+;MoveImages
+;Loop Files sROMFolder "\*.zip"
+;{
+;    SplitPath(A_LoopFileName,,,,&OutNameNoExt)
+;    try FileCopy(sSourceImageFolder "\" OutNameNoExt ".*", sDestinationFolder)
+;}
+
+/*
 ;List missing images
 try FileDelete(sDestinationFolder "\!missing.txt")
 iMissing := 0 
@@ -46,4 +75,4 @@ Loop Files sROMFolder "\*.zip"
 }
 
  FileAppend("Total Missing: " iMissing "`n", sDestinationFolder "\!missing.txt")
-
+*/

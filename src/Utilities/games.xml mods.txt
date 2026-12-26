@@ -1,0 +1,3 @@
+changed imgfight to imgfighto (World version to Japan version)
+
+changed Battle Zone to Battlezone

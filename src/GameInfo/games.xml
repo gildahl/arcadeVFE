@@ -637,6 +637,12 @@
 		<manufacturer>Sega</manufacturer>
 		<driver status="good" emulation="good" savestate="unsupported"/>
 	</machine>
+	<machine name="ace" sourcefile="">
+		<description>Space Ace</description>
+		<year>1983</year>
+		<manufacturer>Cinematronics</manufacturer>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
 	<machine name="aceattac" sourcefile="sega/segas16b.cpp">
 		<description>Ace Attacker (FD1094 317-0059)</description>
 		<year>1988</year>
@@ -5426,19 +5432,19 @@
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="bzone" sourcefile="atari/bzone.cpp">
-		<description>Battle Zone (rev 2)</description>
+		<description>Battlezone (rev 2)</description>
 		<year>1980</year>
 		<manufacturer>Atari</manufacturer>
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="bzonea" sourcefile="atari/bzone.cpp" cloneof="bzone" romof="bzone">
-		<description>Battle Zone (rev 1)</description>
+		<description>Battlezone (rev 1)</description>
 		<year>1980</year>
 		<manufacturer>Atari</manufacturer>
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="bzonec" sourcefile="atari/bzone.cpp" cloneof="bzone" romof="bzone">
-		<description>Battle Zone (cocktail)</description>
+		<description>Battlezone (cocktail)</description>
 		<year>1980</year>
 		<manufacturer>Atari</manufacturer>
 		<driver status="good" emulation="good" cocktail="preliminary" savestate="supported"/>
@@ -17341,6 +17347,12 @@
 		<manufacturer>Konami</manufacturer>
 		<driver status="good" emulation="good" savestate="unsupported"/>
 	</machine>
+		<machine name="hotd" sourcefile="">
+		<description>The House of the Dead</description>
+		<year>1996</year>
+		<manufacturer>Sega Enterprises, Limited</manufacturer>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
 	<machine name="hotdebut" sourcefile="psikyo/psikyo4.cpp">
 		<description>Quiz de Idol! Hot Debut (Japan)</description>
 		<year>2000</year>
@@ -17925,6 +17937,12 @@
 	</machine>
 	<machine name="imgfight" sourcefile="irem/m72.cpp">
 		<description>Image Fight (World)</description>
+		<year>1988</year>
+		<manufacturer>Irem</manufacturer>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+	<machine name="imgfighto" sourcefile="irem/m72.cpp">
+		<description>Image Fight (Japan)</description>
 		<year>1988</year>
 		<manufacturer>Irem</manufacturer>
 		<driver status="good" emulation="good" savestate="supported"/>
@@ -20489,6 +20507,12 @@
 		<description>Laguna Racer</description>
 		<year>1977</year>
 		<manufacturer>Midway</manufacturer>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+		<machine name="lair" sourcefile="">
+		<description>Dragon's Lair</description>
+		<year>1983</year>
+		<manufacturer>Cinematronics</manufacturer>
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="landgear" sourcefile="taito/taitojc.cpp">
@@ -25028,7 +25052,7 @@
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="nbbatman" sourcefile="irem/m92.cpp">
-		<description>Ninja Baseball Bat Man (World)</description>
+		<description>Ninja Baseball BatMan (World)</description>
 		<year>1993</year>
 		<manufacturer>Irem</manufacturer>
 		<driver status="imperfect" emulation="good" cocktail="preliminary" savestate="supported"/>
@@ -30830,7 +30854,7 @@
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="rbtapper" sourcefile="midway/mcr.cpp" cloneof="tapper" romof="tapper">
-		<description>Tapper (Root Beer)</description>
+		<description>Root Beer Tapper</description>
 		<year>1984</year>
 		<manufacturer>Bally Midway</manufacturer>
 		<driver status="good" emulation="good" savestate="supported"/>
@@ -40219,6 +40243,12 @@
 		<manufacturer>Namco</manufacturer>
 		<driver status="imperfect" emulation="good" savestate="supported"/>
 	</machine>
+	<machine name="timecrs2" sourcefile="">
+		<description>Time Crisis II</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<driver status="imperfect" emulation="good" savestate="supported"/>
+	</machine>
 	<machine name="timekill" sourcefile="itech/itech32.cpp">
 		<description>Time Killers (v1.32)</description>
 		<year>1992</year>
@@ -42870,6 +42900,12 @@
 		<year>1996</year>
 		<manufacturer>IGS / Alta</manufacturer>
 		<driver status="imperfect" emulation="good" savestate="supported"/>
+	</machine>
+		<machine name="vcop" sourcefile="">
+		<description>Virtua Cop</description>
+		<year>1994</year>
+		<manufacturer>Sega</manufacturer>
+		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="vendetta" sourcefile="konami/vendetta.cpp">
 		<description>Vendetta (World, 4 Players, ver. T)</description>

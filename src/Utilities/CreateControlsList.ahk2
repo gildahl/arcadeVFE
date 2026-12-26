@@ -20,7 +20,7 @@ fControlsclassic := A_ScriptDir "\controlsclassic.ini"
 
 g_oMameData := MAMEData(sMameInfoFile, sMameHistoryFile)
 
-Loop Files sROMFolder "\*.zip"
+Loop Files sROMFolder "\*.zip", "R"
 {
 	SplitPath(A_LoopFileName,,,,&OutNameNoExt)
 	controls := StrLower(g_oMameData.GetControls(OutNameNoExt))

@@ -1,7 +1,7 @@
 /******************************************************************************
  * @description Initial Setup screen for arcadeVFE
  * @file Setup.ahk2
- * @author © 2026 David G. Dahlstrom
+ * @author © 2026-2027 David G. Dahlstrom
  ******************************************************************************/
 
 /******************************************************************************
@@ -31,7 +31,7 @@ class Setup
 
         local nIconButtonWidth := 40
         local nButtonWidth := 70
-        local sSetupTitle := "arcadeVFE " g_sCodeVersionMinor " - Initial Setup"
+        local sSetupTitle := "arcadeVFE for ATC " g_sCodeVersionMinor " - Initial Setup"
 
         Setup.mSetup.Width := 550
 		Setup.mSetup.Height := 220
@@ -48,8 +48,8 @@ class Setup
         gcArcadeDropDown.TT := "Select the arcade software you will be using. Choose `"Other`" if`nnot using ATC or a version of ATC not listed. Some features`nare disabled when selecting `"Other`"."
         
         ;Add supported arcades to the list
-        ;Arcades are supported via arcade-specific files in the \Arcade subfolder (minimally *.RomList.json)
-        loop files g_sArcadeFolder "\*.RomList.json"
+        ;Arcades are supported via arcade-specific files in the \Arcade subfolder (minimally *.Roms.json)
+        loop files g_sArcadeFolder "\*.Roms.json"
         {
             local sArcade := SubStr(A_LoopFileName, 1, InStr(A_LoopFileName, ".") + 1)
             gcArcadeDropDown.Add([sArcade])
@@ -83,22 +83,23 @@ class Setup
 
 		gcArcadeExeBrowseButton := guiSetup.AddButton("x" 183 " y" 69 " w" nIconButtonWidth)
 		gcArcadeExeBrowseButton.OnEvent("Click", (*) => Setup.ArcadeExeBrowseButton_Click())
-        gcArcadeExeBrowseButton.TT := "Browse for the arcade system executable file."
+        gcArcadeExeBrowseButton.TT := "Browse for ATC main executable file (RetroVRArcade.exe)."
         GuiButtonIcon(gcArcadeExeBrowseButton, 'imageres.dll', 206, 's16')
 
         gcROMMonitorFolderLabel := guiSetup.AddText("x" 25 " y" 100 " w" 350, "ROM folder to monitor")
         gcROMMonitorFolderEdit := guiSetup.AddEdit("x" 25 " y" 115 " w" 462 " +BackgroundWhite",)
         gcROMMonitorFolderEdit.OnEvent("Change", (*) => Setup.ROMMonitorFolderEdit_Change())
-        gcROMMonitorFolderEdit.TT := "Enter the full path to the folder containing this arcade's MAME roms.`nThe files in this folder must have an extension of *.zip."
+        gcROMMonitorFolderEdit.TT := "Enter the full path to ATC's root rom folder."
 
         gcROMMonitorFolderBrowseButton := guiSetup.AddButton("x" 490 " y" 114 " w" nIconButtonWidth)
 		gcROMMonitorFolderBrowseButton.OnEvent("Click", (*) => Setup.ROMMonitorFolderBrowseButton_Click())
-		gcROMMonitorFolderBrowseButton.TT := "Browse for the folder containing this arcade's MAME roms.`nThe files in this folder must have an extension of *.zip."
+		gcROMMonitorFolderBrowseButton.TT := "Browse for the ATC's root rom folder."
         GuiButtonIcon(gcROMMonitorFolderBrowseButton, 'imageres.dll', 206, 's16')
 
         gcSetupCopyRomsButton := guiSetup.AddButton("x" 25 " y" Setup.mSetup.Height - 40 " w" 80 " h" 25, "Copy Roms...")
         gcSetupCopyRomsButton.OnEvent("Click", (*) => Setup.CopyRomsButton_Click(guiSetup.Hwnd))
         gcSetupCopyRomsButton.TT := "Copy roms from a source`nfolder to this rom folder."
+        gcSetupCopyRomsButton.Visible := false
 
         gcSetupAuditProgress := guiSetup.AddProgress("x" 25 " y" Setup.mSetup.Height - 70 " w" Setup.mSetup.Width - 50 " h" 20 " cBlue BackgroundSilver vAuditProgress") 
         gcSetupAuditProgress.Visible := false
@@ -106,8 +107,10 @@ class Setup
         gcSetupAuditButton := guiSetup.AddButton("x" 108 " y" Setup.mSetup.Height - 40 " w" 80 " h" 25, "Audit Roms...")
         gcSetupAuditButton.OnEvent("Click", (*) => Setup.AuditButton_Click(gcSetupAuditProgress))
         gcSetupAuditButton.TT := "Press to perform an audit for missing and bad roms.`nA report will display when complete.`n`nIf you need a list of all Arcade Time Capsule roms and`ntheir MAME versions, run this audit on an empty folder."
+        gcSetupAuditButton.Visible := false
 
-        gcFileToolsButton := guiSetup.AddButton("x" 191 " y" Setup.mSetup.Height - 40 " w" 80 " h" 25, "File Tools...")
+        ;gcFileToolsButton := guiSetup.AddButton("x" 191 " y" Setup.mSetup.Height - 40 " w" 80 " h" 25, "File Tools...")
+        gcFileToolsButton := guiSetup.AddButton("x" 25 " y" Setup.mSetup.Height - 40 " w" 80 " h" 25, "File Tools...")
         gcFileToolsButton.OnEvent("Click", (*) => Setup.FileToolsButton_Click())
         gcFileToolsButton.TT := "Perform backup, restore, patch,`nand reset file functions."
 
@@ -129,20 +132,25 @@ class Setup
         }
 
         ;****************************  Create the Copy Roms dialog ********************************
-        guiCopyRoms := Gui("-MaximizeBox -MinimizeBox", "Copy Roms into ROM folder")
+        guiCopyRoms := Gui("-MaximizeBox -MinimizeBox", "Copy Romset files into ROM folder")
 
         guiCopyRoms.OnEvent("Close", (*) => Setup.CopyRomsCloseButton_Click())
 
-        gcRomVersionLabel := guiCopyRoms.AddText("x" 30 " y" 10 " w" 250, "Rom version")
+        gcRomVersionLabel := guiCopyRoms.AddText("x" 30 " y" 9 " w" 250, "Romset")
         gcRomVersionDropDown := guiCopyRoms.AddDropDownList("x" 30 " y" 25 " w" 100 " +BackgroundWhite",)
         gcRomVersionDropDown.OnEvent("Change", (*) => Setup.RomVersionDropDown_Change())
-        gcRomVersionDropDown.TT := "Select the version of the roms you would like to copy,`nthen use the Browse button to select the folder that`nyou would like to copy them from."
+        gcRomVersionDropDown.TT := "Select the version of the romset files you would like to`ncopy, then use the Browse button to select the folder that`nyou would like to copy them from."
 
+        gcCopyRomsBrowseButtonLabel := guiCopyRoms.AddText("x" 142 " y" 9 " w" 250, "Source Folder")
         gcCopyRomsBrowseButton := guiCopyRoms.AddButton("x" 140 " y" 22 " w" 80 " h" 22, "Browse...")
         gcCopyRomsBrowseButton.OnEvent("Click", (*) => Setup.CopyRomsBrowseButton_Click())
-        gcCopyRomsBrowseButton.TT := "Browse for the source folder from which you would like to copy`nthe roms of the selected version. These roms will be copied into`nthe arcade's rom folder, overwriting any existing files."
+        gcCopyRomsBrowseButton.TT := "Browse for the source folder from which you would like to copy`nfiles for the selected romset. These files will be copied into`nthe arcade's rom folder, overwriting any existing files.`n`nYou will be prompted before the copy begins."
 
-        gcCopyRomsCloseButton := guiCopyRoms.AddButton("x" 85 " y" 100 - 35 " w" 80 " h" 25, "Close")
+        gcIncludeBiosFilesCheckbox := guiCopyRoms.AddCheckbox("x" 30 " y" 52, "Include BIOS Files (if found)")
+		gcIncludeBiosFilesCheckbox.OnEvent("Click", (*) => Setup.IncludeBiosFilesCheckbox_Click())
+		gcIncludeBiosFilesCheckbox.TT := "Check this also copy bios files (if found)."
+
+        gcCopyRomsCloseButton := guiCopyRoms.AddButton("x" 85 " y" 120 - 35 " w" 80 " h" 25, "Close")
         gcCopyRomsCloseButton.OnEvent("Click", (*) => Setup.CopyRomsCloseButton_Click())
 
         ;****************************  Create the Config Tools dialog ********************************
@@ -159,7 +167,7 @@ class Setup
 
         ;Backup ROM files and folders
         iGB_W := 220, iGB_X := 20, iGB_Y := 20, iGB_H := 160
-        gcBackupROMsGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "ROM Files (*.zip)")
+        gcBackupROMsGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "ROM Files")
 
         gcBackupROMsLabel := guiFileTools.AddText("x" iGB_X + 5 " y" iGB_Y + 25 " w" iGB_W - 10 " h" 30 " Center")
 
@@ -171,53 +179,58 @@ class Setup
         gcRestoreROMsButton.OnEvent("Click", (*) => Setup.gcRestoreROMsButton_Click())
         gcRestoreROMsButton.TT := "Press to restore all backed-up ATC rom files."
 
-        gcCopyRomsButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 85 " y" iGB_Y + 110 " w" 80 " h" 25, "Copy...")
+        ;gcCopyRomsButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 85 " y" iGB_Y + 110 " w" 80 " h" 25, "Copy...")
+        gcCopyRomsButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 40 " y" iGB_Y + 110 " w" 80 " h" 25, "Copy...")
         gcCopyRomsButton.OnEvent("Click", (*) => Setup.CopyRomsButton_Click(guiFileTools.Hwnd))
         gcCopyRomsButton.TT := "Copy roms from a source`nfolder to the rom folder."
+        ;gcCopyRomsButton.Visible := false
 
         gcAuditButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 + 5 " y" iGB_Y + 110 " w" 80 " h" 25, "Audit...")
         gcAuditButton.OnEvent("Click", (*) => Setup.AuditButton_Click(gcFileToolsProgress))
         gcAuditButton.TT := "Press to perform an audit for missing and bad roms.`nA report will display when complete.`n`nIf you need a list of all Arcade Time Capsule roms and`ntheir MAME versions, run this audit on an empty folder."
+        gcAuditButton.Visible := false
 
         ;Backup Config Files
         iGB_W := 220, iGB_X := iGB_X + iGB_W + 15, iGB_Y := 20, iGB_H := 160
-        gcBackupConfigGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "TAB Menu Controller Files (*.cfg)")
+        gcBackupConfigGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "Controller Configuration Files")
 
         gcBackupConfigLabel := guiFileTools.AddText("x" iGB_X + 5 " y" iGB_Y + 25 " w" iGB_W - 10 " h" 30 " Center")
 
         gcBackupConfigButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 85 " y" iGB_Y + 70 " w" 80 " h" 25, "Backup")
         gcBackupConfigButton.OnEvent("Click", (*) => Setup.gcBackupConfigButton_Click())
-        gcBackupConfigButton.TT := "Press to backup all ATC *.cfg`nTAB menu configuration files."
+        gcBackupConfigButton.TT := "Press to backup all ATC *.cfg`ncontroller configuration files."
 
         gcRestoreConfigButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 + 5 " y" iGB_Y + 70 " w" 80 " h" 25, "Restore")
         gcRestoreConfigButton.OnEvent("Click", (*) => Setup.gcRestoreConfigButton_Click())
-        gcRestoreConfigButton.TT := "Press to restore all backed-up ATC *.cfg`nTAB menu configuration files."
+        gcRestoreConfigButton.TT := "Press to restore all backed-up ATC *.cfg`ncontroller configuration files."
 
         gcResetConfigButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 85 " y" iGB_Y + 110 " w" 80 " h" 25, "Reset")
         gcResetConfigButton.OnEvent("Click", (*) => Setup.gcResetConfigButton_Click())
-        gcResetConfigButton.TT := "Press to delete all ATC *.cfg TAB menu`nconfiguration files, restoring the defaults."
+        gcResetConfigButton.TT := "Press to delete all ATC *.cfg controller`nconfiguration files, restoring the defaults."
+        gcResetConfigButton.Visible := false
 
         gcPatchConfigButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 + 5 " y" iGB_Y + 110 " w" 80 " h" 25, "Patch")
         gcPatchConfigButton.OnEvent("Click", (*) => Setup.gcPatchConfigButton_Click())
-        gcPatchConfigButton.TT := "Press to patch ATC *.cfg`nTAB menu configuration files.`nSee documentation for more details."
+        gcPatchConfigButton.TT := "Press to patch ATC *.cfg`ncontroller configuration files.`nSee documentation for more details."
+        gcPatchConfigButton.Visible := false
 
-        ;Backup High Score Files 
+        ;Backup Machine State Files 
         iGB_W := 220, iGB_X := iGB_X + iGB_W + 15, iGB_Y := 20, iGB_H := 160
-        gcBackupHSGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "High Score Files (*.hi and *.nv)")
+        gcBackupHSGroup := guiFileTools.AddGroupBox("X" iGB_X " Y" iGB_Y " H" iGB_H " W" iGB_W, "Machine State Files")
 
         gcBackupHSLabel := guiFileTools.AddText("x" iGB_X + 5 " y" iGB_Y + 25 " w" iGB_W - 10 " h" 30 " Center")
 
         gcBackupHSButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 85 " y" iGB_Y + 70 " w" 80 " h" 25, "Backup")
         gcBackupHSButton.OnEvent("Click", (*) => Setup.gcBackupHSButton_Click())
-        gcBackupHSButton.TT := "Press to backup all ATC high score (*.hi) and machine state (*.nv) files."
+        gcBackupHSButton.TT := "Press to backup all ATC machine states,`nincluding *.nv, *.dif, *.hi, and state files."
 
         gcRestoreHSButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 + 5 " y" iGB_Y + 70 " w" 80 " h" 25, "Restore")
         gcRestoreHSButton.OnEvent("Click", (*) => Setup.gcRestoreHSButton_Click())
-        gcRestoreHSButton.TT := "Press to restore all backed-up ATC *.hi high`nscore and all *.nv machine state files."
+        gcRestoreHSButton.TT := "Press to restore all backed-up ATC machine states,`nincluding *.nv, *.dif, *.hi, and state files."
 
         gcResetHSButton := guiFileTools.AddButton("x" iGB_X + iGB_W/2 - 40 " y" iGB_Y + 110 " w" 80 " h" 25, "Reset")
         gcResetHSButton.OnEvent("Click", (*) => Setup.gcResetHSButton_Click())
-        gcResetHSButton.TT := "Press to delete all ATC *.hi high score and all *.nv machine state files.`nThis will restore all machines to their default states.`n`nA backup is recommended before performing this action."
+        gcResetHSButton.TT := "Press to delete all ATC machine states,`nincluding *.nv, *.dif, *.hi, and state files.`nThis restores all machines to their factory states.`n`nA backup is recommended before performing this action."
 
         ;Dialog close
         gcBackupDialogCloseButton := guiFileTools.AddButton("x" Setup.FileTools.W/2 - 40 " y" Setup.FileTools.H - 40 " w" 80 " h" 25, "Close")
@@ -237,10 +250,10 @@ class Setup
 
     static PopulateFields()
     {
-        global g_oArcadeRomList
+        global g_oArcadeRomList, g_oArcadeBIOSList
 
         if (!gcArcadeDropDown.Text)
-            try gcArcadeDropDown.Text := IniRead(g_sIniFile, "General", "Arcade", "Arcade Time Capsule 3.6")
+            try gcArcadeDropDown.Text := IniRead(g_sIniFile, "General", "Arcade", "Arcade Time Capsule 4.0")
 
         try gcArcadeExeEdit.Text := IniRead(g_sIniFile, gcArcadeDropDown.Text, "Application")
         try gcROMMonitorFolderEdit.Text := IniRead(g_sIniFile, gcArcadeDropDown.Text, "ROMFolder")            
@@ -256,8 +269,8 @@ class Setup
         global g_sFloorsFile := g_sArcadeFolder "\" g_sArcadeString ".Floors.json"
 
         global g_sATCFolder := g_sROMMonitorFolder "\..\..\.."
-        global g_sATCHighScoreRootFolder := g_sATCFolder "\RetroVRArcade\Plugins\save"
-        global g_sHighScoreFolder := g_sATCHighScoreRootFolder "\mame2010\hi"
+        global g_sATCPluginsSaveFolder := g_sATCFolder "\RetroVRArcade\Plugins\save"
+        global g_sMAMEHiFileFolder := g_sATCPluginsSaveFolder "\mame2010\hi"
        
         ;During startup, we reach this before the Settings dialog
         ;is created, so make sure we don't call these methods prematurely.
@@ -266,7 +279,8 @@ class Setup
             Settings.ReadFloors()
         }
 
-        local sRomListFile := g_sArcadeFolder "\" g_sArcadeString ".RomList.json"
+        local sRomListFile := g_sArcadeFolder "\" g_sArcadeString ".Roms.json"
+        local sBIOSListFile := g_sArcadeFolder "\" g_sArcadeString ".BIOS.json"
 
         ;Initialize the global g_oArcadeRomList
         if (g_sArcadeString != "Other") ;skip if "Other"
@@ -285,6 +299,23 @@ class Setup
                 g_oLog.LogLine("ERROR: Arcade rom list is empty!`n")
         }
 
+        ;Initialize the global g_oArcadeBIOSList
+        if (g_sArcadeString != "Other") ;skip if "Other"
+        {
+            if (FileExist(sRomListFile))
+            {
+                sJSON := FileRead(sBIOSListFile)
+                g_oArcadeBIOSList := JSON.parse(sJSON)
+            }
+            else {
+                g_oLog.LogLine("ERROR: Could not find BIOS list file: " sBIOSListFile "`n")
+            }
+
+            iCount := g_oArcadeBIOSList.Count
+            if (iCount == 0)
+                g_oLog.LogLine("ERROR: Arcade BIOS list is empty!`n")
+        }
+
         gcSetupCopyRomsButton.Enabled := gcSetupAuditButton.Enabled := g_sArcadeString != "Other" && DirExist(gcROMMonitorFolderEdit.Text) ? true : false
         gcFileToolsButton.Enabled := g_sArcadeString != "Other" && DirExist(g_sATCFolder "\RetroVRArcade\Plugins\save") && DirExist(gcROMMonitorFolderEdit.Text "\..\..\..\RetroVRArcade\Plugins\save") && DirExist(gcROMMonitorFolderEdit.Text) ? true : false
 
@@ -299,9 +330,9 @@ class Setup
         guiFileTools.Opt("+Owner" guiSetup.Hwnd)
 
         ;Update config file status text
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup"))
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg"))
         {
-            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup")
+            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg")
             gcBackupConfigLabel.Text := "Last backup performed on:`n" sDate
         }
         else 
@@ -310,25 +341,25 @@ class Setup
         }
 
         ;Update high score file status text
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup")) 
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states")) 
         {
-            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup")
+            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states")
             gcBackupHSLabel.Text := "Last backup performed on:`n" sDate
         }
         else 
         {
-             gcBackupHSLabel.Text := "Press Backup button now to backup`nATC high score and nvram files."
+             gcBackupHSLabel.Text := "Press Backup button now to backup`nmachine states."
         }
 
         ;Update ROM file status text
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup")) 
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms")) 
         {
-            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup")
+            sDate := FileRead(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms")
             gcBackupROMsLabel.Text := "Last backup performed on:`n" sDate
         }
         else 
         {
-             gcBackupROMsLabel.Text := "Press Backup button now to backup`nATC rom files and chd folders."
+             gcBackupROMsLabel.Text := "Press Backup button now to backup`nATC rom files and folders."
         }
 
         Setup.UpdateFileToolsButtonStates()
@@ -342,7 +373,7 @@ class Setup
         gcBackupConfigButton.Enabled := true
 
         ;only enable the config restore, delete, and patch buttons if there is a backup
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup"))
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg"))
         {
             gcRestoreConfigButton.Enabled := true
             gcResetConfigButton.Enabled := true
@@ -360,8 +391,8 @@ class Setup
         ;******************************************       
         gcBackupHSButton.Enabled := true
 
-        ;only enable the high score restore and reset buttons if there is a backup
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup") && g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\.backup")
+        ;only enable the machine state restore and reset buttons if there is a backup
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states"))
         {
             gcRestoreHSButton.Enabled := true
             gcResetHSButton.Enabled := true
@@ -377,7 +408,7 @@ class Setup
         ;******************************************  
          gcCopyRomsButton.Enabled := gcAuditButton.Enabled := g_sArcadeString != "Other" && DirExist(gcROMMonitorFolderEdit.Text) ? true : false
 
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup"))
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms"))
         {
             gcRestoreROMsButton.Enabled := true
         }
@@ -398,10 +429,10 @@ class Setup
 		ToolTip()
 
         result := "Yes"
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup"))
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms"))
             result := MsgBox("Performing this ROM file backup will overwrite any previous backups.`n`nAre you sure you would like to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform ROM backup?", 36 " Owner" guiFileTools.Hwnd)
         else
-            result := MsgBox("Performing this operation will create a backup of all ATC *.zip ROM files and *.chd file folders.`n`nAre you ready to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform ROM backup?", 36 " Owner" guiFileTools.Hwnd)
+            result := MsgBox("Performing this operation will create a backup of all ATC rom file folders.`n`nAre you ready to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform ROM backup?", 36 " Owner" guiFileTools.Hwnd)
 
         if (result == "No")
         {
@@ -409,38 +440,45 @@ class Setup
             return
         }
 
-        ;Delete and create the folders
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            try DirDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer)
-            CreateDirAndLog(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer)
+        ;Delete the existing backup folder
+        try {
+            sFolderToDelete := g_sArcadeFolder "\" g_sArcadeString "\Backup\roms"
+            if (DirExist(sFolderToDelete)) {
+                DirDelete(sFolderToDelete, true)
+            }
         }
+        catch {
+            g_oLog.LogLine("ERROR: Could not delete directory: " sFolderToDelete "`n")
+            return
+        }
+
+        try DirCreate g_sArcadeFolder "\" g_sArcadeString "\Backup\roms"
 
         guiFileTools.Opt("+Disabled")
         gcFileToolsProgress.Visible := true
 
-        iFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            for sRom, mInfo in g_oArcadeRomList
-            {
-                gcFileToolsProgress.Value := iFilesCopied / g_oArcadeRomList.Count * 100 ;increment progress bar
-
-                ;copy the rom
-                if (mInfo["MAMEVersion"] == sVer)
-                {
-                    try FileCopy(g_sATCFolder "\RetroVRArcade\Content\Roms\" sRom ".zip", g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer, 1)
-                    iFilesCopied++
-                }
-
-                ;copy folder (accompanying chd folder, for example)
-                if (mInfo["HasFolder"] == "1" && mInfo["MAMEVersion"] == sVer)
-                {
-                    try DirCopy(g_sATCFolder "\RetroVRArcade\Content\Roms\" sRom, g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer "\" sRom, 1)
-                    iFilesCopied++
-                }
-            }
+        ;Count the folders. Used for progress bar.
+        iFolderCount := 0
+        Loop Files g_sROMMonitorFolder "\*.*", "D" 
+		{
+            iFolderCount++            
         }
+
+        ;Copy each folder in the source rom directory
+        iFoldersCopied := 0
+        Loop Files g_sROMMonitorFolder "\*.*", "D" 
+		{
+            gcFileToolsProgress.Value := ++iFoldersCopied / (iFolderCount+1) * 100 ;increment progress bar
+
+            SplitPath(A_LoopFilePath, &FolderName)
+            sDestination := g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\" FolderName
+            DirCopy(A_LoopFilePath, sDestination, 1)
+        }
+
+        ;Count the number of files copied
+        iFilesCopied := 0
+        Loop Files  g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\*.*", "R"
+            iFilesCopied++
 
         gcFileToolsProgress.Value := 100
         Sleep 500
@@ -449,21 +487,20 @@ class Setup
 
         guiFileTools.Opt("-Disabled")
 
+        ;Report completion of the operation
         if (iFilesCopied > 0)
         {
-            MsgBox("Successfully backed-up " iFilesCopied " ROM files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
+            MsgBox("Successfully backed-up " iFilesCopied " files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
 
-            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup")
-
+            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms")
             sTimestamp := FormatTime(A_Now, "ShortDate") " at " FormatTime(A_Now, "Time")
-            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\.backup")
-
+            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_roms")
             gcBackupROMSLabel.Text := "Last backup performed on:`n" sTimestamp
 
             Setup.UpdateFileToolsButtonStates()
         }
         else
-            MsgBox "No ROM files were found to back-up.", "Backup Unsuccessful", 16
+            MsgBox "No files were found to back-up.", "Backup Unsuccessful", 16
 
         gcBackupROMsButton.TT := tempTT
 
@@ -492,29 +529,32 @@ class Setup
         guiFileTools.Opt("+Disabled")
         gcFileToolsProgress.Visible := true
 
-        iFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {        
-            for sRom, mInfo in g_oArcadeRomList
-            {
-                gcFileToolsProgress.Value := iFilesCopied / g_oArcadeRomList.Count * 100 ;increment progress bar
-
-                ;copy the rom
-                if (mInfo["MAMEVersion"] == sVer)
-                {
-                    try FileCopy(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer "\" sRom ".zip", g_sATCFolder "\RetroVRArcade\Content\Roms", 1)
-                    iFilesCopied++
-                }
-
-                ;copy folder (accompanying chd folder, for example)
-                if (mInfo["HasFolder"] == "1" && mInfo["MAMEVersion"] == sVer)
-                {
-                    try DirCopy(g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\mame" sVer "\" sRom, g_sATCFolder "\RetroVRArcade\Content\Roms\" sRom, 1)
-                    iFilesCopied++
-                }
-            }
+        ;Count the folders. Used for progress bar.
+        iFolderCount := 0
+        Loop Files g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\*.*", "D" 
+		{
+            iFolderCount++            
         }
 
+        ;Copy each folder in the source rom directory
+        iFoldersCopied := 0
+        Loop Files g_sArcadeFolder "\" g_sArcadeString "\Backup\roms\*.*", "D" 
+		{
+            gcFileToolsProgress.Value := ++iFoldersCopied / (iFolderCount+1) * 100 ;increment progress bar
+
+            SplitPath(A_LoopFilePath, &FolderName)
+            sDestination := g_sROMMonitorFolder "\" FolderName
+            DirCopy(A_LoopFilePath, sDestination, 1)
+        }
+
+        ;Count the number of files copied
+        iFilesCopied := 0
+        Loop Files  g_sROMMonitorFolder "\*.*", "R"
+            iFilesCopied++
+
+        ;Reset all the rom access timestamps since they were just touched.
+        ResetFileLastAccessStamps()
+  
         gcFileToolsProgress.Value := 100
         Sleep 500
         gcFileToolsProgress.Visible := false
@@ -522,12 +562,16 @@ class Setup
 
         guiFileTools.Opt("-Disabled")
 
-        if (iFilesCopied > 0)
+        if (iFilesCopied > 0) {
             MsgBox("Successfully restored " iFilesCopied " ROM files.", "Restore Completed", 64 " Owner" guiFileTools.Hwnd)
-        else
-            MsgBox("There were no ROM files found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
 
-        gcBackupROMsButton.Enabled := true
+            ;refresh the rom list
+            Settings.FillRomList()
+            Settings.SetRomInfo()
+        }
+        else  {
+            MsgBox("There were no ROM files found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
+        }
 
         gcRestoreROMsButton.TT := tempTT
         return
@@ -544,10 +588,10 @@ class Setup
 		ToolTip()
 
         result := "Yes"
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup"))
-            result := MsgBox("Performing this high score file backup will overwrite any previous backups.`n`nAre you sure you would like to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform high score file backup?", 36 " Owner" guiFileTools.Hwnd)
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states"))
+            result := MsgBox("Performing this machine state file backup will overwrite any previous backups.`n`nAre you sure you would like to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform machine state file backup?", 36 " Owner" guiFileTools.Hwnd)
         else
-            result := MsgBox("Performing this operation will create a backup of all ATC high score and and nvram files.`n`nAre you ready to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform high score file backup?", 36 " Owner" guiFileTools.Hwnd)
+            result := MsgBox("Performing this operation will create a backup of all machine state files.`n`nAre you ready to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform machine state file backup?", 36 " Owner" guiFileTools.Hwnd)
 
         if (result == "No")
         {
@@ -555,62 +599,67 @@ class Setup
             return
         }
 
-        ;Create the backup folders if needed
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            if (!DirExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\mame" sVer))
-                CreateDirAndLog(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\mame" sVer)
+        guiFileTools.Opt("+Disabled")
+        gcFileToolsProgress.Visible := true
+        gcFileToolsProgress.Value := 1/11
 
-            if (!DirExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\mame" sVer))
-                CreateDirAndLog(g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\mame" sVer)
+        sSourceRoot := g_sATCFolder "\RetroVRArcade\Plugins\save"
+        sDestinationRoot := g_sArcadeFolder "\" g_sArcadeString "\Backup\save"
+
+        iFilesCopied := 0
+        iFoldersCopied := 0
+
+        DeleteCopyAndCount("\mame\nvram")
+        DeleteCopyAndCount("\mame\states")
+        DeleteCopyAndCount("\mame\diff")
+
+        DeleteCopyAndCount("\mame2010\nvram")
+        DeleteCopyAndCount("\mame2010\states")
+        DeleteCopyAndCount("\mame2010\diff")
+        DeleteCopyAndCount("\mame2010\hi")
+
+        DeleteCopyAndCount("\mame2014\nvram")
+        DeleteCopyAndCount("\mame2014\states")
+        DeleteCopyAndCount("\mame2014\diff")
+        DeleteCopyAndCount("\mame2014\hi")
+
+        DeleteCopyAndCount(sFolder)
+        {
+            gcFileToolsProgress.Value := ++iFoldersCopied / 11 * 100 ;increment progress bar
+
+            if (DirExist(sDestinationRoot sFolder)) 
+            {
+                try {
+                    if DirExist(sDestinationRoot sFolder) {
+                        DirDelete(sDestinationRoot sFolder, true)
+                    }
+                }
+                catch {
+                    g_oLog.LogLine("ERROR: Could not delete directory: " sDestinationRoot sFolder "`n")
+                    return
+                }
+            }
+            DirCreate(sDestinationRoot sFolder)
+
+            DirCopy(sSourceRoot sFolder, sDestinationRoot sFolder, 1)
+            Loop Files sDestinationRoot sFolder "\*.*", "R"
+                iFilesCopied++
         }
 
-        ;Delete files in backup folders
-        for i, sVer in Setup.GetMAMEVersions()
+        gcFileToolsProgress.Value := 100
+        Sleep 500
+        gcFileToolsProgress.Visible := false
+        gcFileToolsProgress.Value := 0
+
+        guiFileTools.Opt("-Disabled")
+
+        if (iFilesCopied > 0)
         {
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\mame" sVer "\*.hi??" 
-            {
-                FileDelete(A_LoopFileFullPath)
-            }
+            MsgBox("Successfully backed-up " iFilesCopied " files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
 
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\mame" sVer "\*.nv"
-            {
-                FileDelete(A_LoopFileFullPath)
-            }
-        }
-
-        iHiFilesCopied := iHighFilesCopied := iNvramFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            ;Backup *.hi files
-            Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\hi\*.hi" 
-            {
-                FileCopy(A_LoopFileFullPath, g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\mame" sVer, 1)
-                iHiFilesCopied++
-            }
-
-            ;Backup *.nvram files
-            Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\nvram\*.nv" 
-            {
-                FileCopy(A_LoopFileFullPath, g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\mame" sVer, 1)
-                iNvramFilesCopied++
-            }
-        }
-
-        iFilesBackedUp := iHiFilesCopied + iHighFilesCopied + iNvramFilesCopied
-
-        if (iFilesBackedUp > 0)
-        {
-            MsgBox("Successfully backed-up " iHiFilesCopied " *.hi files, and " iNvramFilesCopied " *.nv files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
-
-            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup")
-            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\.backup")
-
+            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states")
             sTimestamp := FormatTime(A_Now, "ShortDate") " at " FormatTime(A_Now, "Time")
-
-            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\.backup")
-            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\.backup")
-
+            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_states")
             gcBackupHSLabel.Text := "Last backup performed on:`n" sTimestamp
 
             Setup.UpdateFileToolsButtonStates()
@@ -633,7 +682,7 @@ class Setup
 		ToolTip()
 
         result := "Yes"
-        result := MsgBox("Performing this file restore will overwrite existing high score and nvram files in ATC with the ones you had previously backed-up.`n`nAre you sure you would like to proceed?`nPress 'Yes' to restore now, or press 'No' to abort.", "Perform high score file restore?", 36 " Owner" guiFileTools.Hwnd)
+        result := MsgBox("Performing this file restore will overwrite existing machine states in ATC with the ones you had previously backed-up.`n`nAre you sure you would like to proceed?`nPress 'Yes' to restore now, or press 'No' to abort.", "Perform machine state restore?", 36 " Owner" guiFileTools.Hwnd)
 
         if (result == "No")
         {
@@ -641,30 +690,50 @@ class Setup
             return
         }
 
-        iHiFilesCopied := iNvramFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {        
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\hi\mame" sVer "\*.hi"
-            {
-                FileCopy(A_LoopFileFullPath, g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\hi", 1)
-                iHiFilesCopied++
-            }
+        guiFileTools.Opt("+Disabled")
+        gcFileToolsProgress.Visible := true
+        gcFileToolsProgress.Value := 1/11
 
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\nvram\mame" sVer "\*.nv"
-            {
-                FileCopy(A_LoopFileFullPath, g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\nvram", 1)
-                iNvramFilesCopied++
-            }
+        sSourceRoot := g_sArcadeFolder "\" g_sArcadeString "\Backup\save" 
+        sDestinationRoot := g_sATCFolder "\RetroVRArcade\Plugins\save"
+
+        iFilesCopied := 0
+        iFoldersCopied := 0
+
+        CopyAndCount("\mame\nvram")
+        CopyAndCount("\mame\states")
+        CopyAndCount("\mame\diff")
+
+        CopyAndCount("\mame2010\nvram")
+        CopyAndCount("\mame2010\states")
+        CopyAndCount("\mame2010\diff")
+        CopyAndCount("\mame2010\hi")
+
+        CopyAndCount("\mame2014\nvram")
+        CopyAndCount("\mame2014\states")
+        CopyAndCount("\mame2014\diff")
+        CopyAndCount("\mame2014\hi")
+
+        CopyAndCount(sFolder)
+        {
+            gcFileToolsProgress.Value := ++iFoldersCopied / 11 * 100 ;increment progress bar
+
+            DirCopy(sSourceRoot sFolder, sDestinationRoot sFolder, 1)
+            Loop Files sSourceRoot sFolder "\*.*", "R"
+                iFilesCopied++
         }
 
-        iFilesRestored := iHiFilesCopied + iNvramFilesCopied
+        gcFileToolsProgress.Value := 100
+        Sleep 500
+        gcFileToolsProgress.Visible := false
+        gcFileToolsProgress.Value := 0
 
-        if (iFilesRestored > 0)
-            MsgBox("Successfully restored " iHiFilesCopied " *.hi, and " iNvramFilesCopied " *.nv files copied.", "Restore Completed", 64 " Owner" guiFileTools.Hwnd)
+        guiFileTools.Opt("-Disabled")
+
+        if (iFilesCopied > 0)
+            MsgBox("Successfully restored " iFilesCopied " files.", "Restore Completed", 64 " Owner" guiFileTools.Hwnd)
         else
-            MsgBox("There were no files found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
-
-        gcBackupHSButton.Enabled := true
+            MsgBox("No files were found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
 
         gcRestoreHSButton.TT := tempTT
         return
@@ -681,7 +750,7 @@ class Setup
 		ToolTip()
 
         result := "Yes"
-        result := MsgBox("Performing this operation will delete all *.hi and all *.nv files in ATC, effectively resetting all machines to their defaults. Any backups you have made will not be affected and may still be restored later.`n`nAre you sure you would like to proceed?`nPress 'Yes' to reset now, or press 'No' to abort.", "Perform arcade machine reset?", 36 " Owner" guiFileTools.Hwnd)
+        result := MsgBox("Performing this operation will delete all machine state files in ATC, effectively resetting all machines to their defaults. Any backups you have made will not be affected and may still be restored later.`n`nAre you sure you would like to proceed?`nPress 'Yes' to reset now, or press 'No' to abort.", "Perform arcade machine reset?", 36 " Owner" guiFileTools.Hwnd)
 
         if (result == "No")
         {
@@ -689,26 +758,50 @@ class Setup
             return
         }
 
-        iHiFilesDeleted := iNvramFilesDeleted := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\hi\*.hi" 
-            {
-                FileDelete(A_LoopFileFullPath)
-                iHiFilesDeleted++
-            }
+        guiFileTools.Opt("+Disabled")
+        gcFileToolsProgress.Visible := true
+        gcFileToolsProgress.Value := 1/11
 
-            Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\nvram\*.nv" 
-            {
-                FileDelete(A_LoopFileFullPath)
-                iNvramFilesDeleted++
-            }
+        sSourceRoot := g_sATCFolder "\RetroVRArcade\Plugins\save"
+
+        iFilesDeleted := 0
+        iFoldersDeleted := 0
+
+        CountAndDelete("\mame\nvram")
+        CountAndDelete("\mame\states")
+        CountAndDelete("\mame\diff")
+
+        CountAndDelete("\mame2010\nvram")
+        CountAndDelete("\mame2010\states")
+        CountAndDelete("\mame2010\diff")
+        CountAndDelete("\mame2010\hi")
+
+        CountAndDelete("\mame2014\nvram")
+        CountAndDelete("\mame2014\states")
+        CountAndDelete("\mame2014\diff")
+        CountAndDelete("\mame2014\hi")
+
+        CountAndDelete(sFolder) 
+        {
+            gcFileToolsProgress.Value := ++iFoldersDeleted / 11 * 100 ;increment progress bar
+
+            ;Count the files we're about to delete
+            Loop Files sSourceRoot sFolder "\*.*", "R"
+                iFilesDeleted++
+
+            try DirDelete(sSourceRoot sFolder, true)
+            try DirCreate(sSourceRoot sFolder)
         }
 
-        iFilesDeleted := iHiFilesDeleted + iNvramFilesDeleted
+        gcFileToolsProgress.Value := 100
+        Sleep 500
+        gcFileToolsProgress.Visible := false
+        gcFileToolsProgress.Value := 0
+
+        guiFileTools.Opt("-Disabled")
 
         if (iFilesDeleted > 0)
-            MsgBox("Successfully deleted " iHiFilesDeleted " *.hi and " iNvramFilesDeleted " *.nv files.", "Delete Completed", 64 " Owner" guiFileTools.Hwnd)
+            MsgBox("Successfully deleted " iFilesDeleted " files.", "Delete Completed", 64 " Owner" guiFileTools.Hwnd)
         else
             MsgBox("There were no files found to delete.", "Delete Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
 
@@ -727,7 +820,7 @@ class Setup
 		ToolTip()
 
         result := "Yes"
-        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup"))
+        if (FileExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg"))
             result := MsgBox("Performing this *.cfg file backup will overwrite any previous backups.`n`nAre you sure you would like to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform *.cfg file backup?", 36 " Owner" guiFileTools.Hwnd)
         else
             result := MsgBox("Performing this operation will create a backup of all ATC *.cfg controller configuration files.`n`nAre you ready to proceed?`nPress 'Yes' to backup now, or press 'No' to abort.", "Perform *.cfg file backup?", 36 " Owner" guiFileTools.Hwnd)
@@ -738,48 +831,61 @@ class Setup
             return
         }
 
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            if (!DirExist(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\mame" sVer))
-                CreateDirAndLog(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\mame" sVer)
-        }
+        guiFileTools.Opt("+Disabled")
+        gcFileToolsProgress.Visible := true
+        gcFileToolsProgress.Value := 1/3
 
-        ;Delete files in backup folders
-        for i, sVer in Setup.GetMAMEVersions()
-        {
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\mame" sVer "\*.cfg"
-            {
-                FileDelete(A_LoopFileFullPath)
-            }
-        }
+        sSourceRoot := g_sATCFolder "\RetroVRArcade\Plugins\save"
+        sDestinationRoot := g_sArcadeFolder "\" g_sArcadeString "\Backup\save"
 
-        bFilesBackedUp := false
         iFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
+        iFoldersCopied := 0
+
+        DeleteCopyAndCount("\mame\cfg")
+        DeleteCopyAndCount("\mame2010\cfg")
+        DeleteCopyAndCount("\mame2014\cfg")
+
+        DeleteCopyAndCount(sFolder)
         {
-            Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\cfg\*.cfg" 
-            {
-                bFilesBackedUp := true
-                FileCopy(A_LoopFileFullPath, g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\mame" sVer, 1)
-                iFilesCopied++
+            gcFileToolsProgress.Value := ++iFoldersCopied / 3 * 100 ;increment progress bar
+
+            try {
+                if (DirExist(sDestinationRoot sFolder)) {
+                    try DirDelete(sDestinationRoot sFolder, true)
+                }
             }
+            catch {                
+                g_oLog.LogLine("ERROR: Could not delete directory: " sDestinationRoot sFolder "`n")
+                return
+            }
+
+            DirCreate(sDestinationRoot sFolder)
+
+            DirCopy(sSourceRoot sFolder, sDestinationRoot sFolder, 1)
+            Loop Files sDestinationRoot sFolder "\*.*", "R"
+                iFilesCopied++
         }
+
+        gcFileToolsProgress.Value := 100
+        Sleep 500
+        gcFileToolsProgress.Visible := false
+        gcFileToolsProgress.Value := 0
+
+        guiFileTools.Opt("-Disabled")
 
         if (iFilesCopied > 0)
         {
-            MsgBox("Successfully backed-up " iFilesCopied " configuration files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
+            MsgBox("Successfully backed-up " iFilesCopied " files.", "Backup Completed", 64 " Owner" guiFileTools.Hwnd)
 
-            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup")
-
+            try FileDelete(g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg")
             sTimestamp := FormatTime(A_Now, "ShortDate") " at " FormatTime(A_Now, "Time")
-            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\.backup")
-
+            FileAppend(sTimestamp, g_sArcadeFolder "\" g_sArcadeString "\Backup\.backup_cfg")
             gcBackupConfigLabel.Text := "Last backup performed on:`n" sTimestamp
 
             Setup.UpdateFileToolsButtonStates()
         }
         else
-            MsgBox("No configuration files were found to back-up.", "Backup Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
+            MsgBox("No files were found to back-up.", "Backup Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
 
         gcBackupConfigButton.TT := tempTT
         return
@@ -804,22 +910,40 @@ class Setup
             return
         }
 
+        guiFileTools.Opt("+Disabled")
+        gcFileToolsProgress.Visible := true
+        gcFileToolsProgress.Value := 1/3
+
+        sSourceRoot := g_sArcadeFolder "\" g_sArcadeString "\Backup\save" 
+        sDestinationRoot := g_sATCFolder "\RetroVRArcade\Plugins\save"
+
         iFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
-        {        
-            Loop files g_sArcadeFolder "\" g_sArcadeString "\Backup\cfg\mame" sVer "\*.cfg"
-            {
-                FileCopy(A_LoopFileFullPath, g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\cfg", 1)
+        iFoldersCopied := 0
+
+        CopyAndCount("\mame\cfg")
+        CopyAndCount("\mame2010\cfg")
+        CopyAndCount("\mame2014\cfg")
+
+        CopyAndCount(sFolder)
+        {
+            gcFileToolsProgress.Value := ++iFoldersCopied / 3 * 100 ;increment progress bar
+
+            DirCopy(sSourceRoot sFolder, sDestinationRoot sFolder, 1)
+            Loop Files sSourceRoot sFolder "\*.*", "R"
                 iFilesCopied++
-            }
         }
 
-        if (iFilesCopied > 0)
-            MsgBox("Successfully restored " iFilesCopied " configuration files.", "Restore Completed", 64 " Owner" guiFileTools.Hwnd)
-        else
-            MsgBox("There were no configuration files found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
+        gcFileToolsProgress.Value := 100
+        Sleep 500
+        gcFileToolsProgress.Visible := false
+        gcFileToolsProgress.Value := 0
 
-        gcBackupConfigButton.Enabled := true
+        guiFileTools.Opt("-Disabled")
+
+        if (iFilesCopied > 0)
+            MsgBox("Successfully restored " iFilesCopied " files.", "Restore Completed", 64 " Owner" guiFileTools.Hwnd)
+        else
+            MsgBox("No files were found to restore.", "Restore Unsuccessful", 16 " Owner" guiFileTools.Hwnd)
 
         gcRestoreConfigButton.TT := tempTT
         return
@@ -845,7 +969,7 @@ class Setup
         }
 
         iFilesDeleted := 0
-        for i, sVer in Setup.GetMAMEVersions()
+        for i, sVer in Setup.GetMAMECores()
         {
             Loop files g_sATCFolder "\RetroVRArcade\Plugins\save\mame" sVer "\cfg\*.cfg" 
             {
@@ -880,7 +1004,7 @@ class Setup
         }
 
         iFilesCopied := 0
-        for i, sVer in Setup.GetMAMEVersions()
+        for i, sVer in Setup.GetMAMECores()
         {        
             Loop files g_sArcadeFolder "\" g_sArcadeString "\Patch\mame" sVer "\*.cfg"
             {
@@ -905,6 +1029,11 @@ class Setup
     {
         try guiSetup.Opt("-Disabled")
         guiFileTools.Hide()
+    }
+
+    Static IncludeBiosFilesCheckbox_Click()
+    {
+        try IniWrite(gcIncludeBiosFilesCheckbox.Value, g_sIniFile, "General", "CopyBIOSFiles")
     }
 
     static CopyRomsBrowseButton_Click()
@@ -933,9 +1062,17 @@ class Setup
 
         if (!sFolder) ;User cancelled
             return
+
+        if (!DirExist(gcROMMonitorFolderEdit.Text "\" gcRomVersionDropDown.Text))
+        {
+            MsgBox("Cannot copy. The destination folder " gcROMMonitorFolderEdit.Text "\" gcRomVersionDropDown.Text " does not exist.", "Folder Missing", 16 " Owner" guiCopyRoms.Hwnd)
+            return
+        }
 		
+        sBiosClause := gcIncludeBiosFilesCheckbox.Value == 1 ? " rom, chd, and BIOS " : " rom and chd "
+
         result := "Yes"
-        result := MsgBox("Begin copy of " gcRomVersionDropDown.Text " rom and chd files from folder:`n   " sFolder "`n`nTo folder:`n   " gcROMMonitorFolderEdit.Text "`n`nDuplicate files will be overwritten. Are you sure you would like to proceed?", "Begin Copy", 36 " Owner" guiCopyRoms.Hwnd)
+        result := MsgBox("Begin copy of " gcRomVersionDropDown.Text sBiosClause "files from folder:`n   " sFolder "`n`nTo folder:`n   " gcROMMonitorFolderEdit.Text "\" gcRomVersionDropDown.Text "`n`nDuplicate files will be overwritten. Are you sure you would like to proceed?", "Begin Copy", 36 " Owner" guiCopyRoms.Hwnd)
 
         if (result == "Yes")
         {
@@ -943,43 +1080,69 @@ class Setup
             guiCopyRoms.Hide()
 
             oProgress.Visible := true
+            iProgressMaxFiles := g_oArcadeRomList.Count
 
             ;As a future convenience, remember the folder that had been selected for this version of the roms
             try IniWrite(sFolder, g_sIniFile, "General", gcRomVersionDropDown.Text "RomVersionFolder")
 
             ;Copy each file in the rom list having the specified version
             iFilesCopied := 0
+            
+            ;Copy BIOS Files if the option to do so was selected
+            if (gcIncludeBiosFilesCheckbox.Value == 1)
+            {
+                iProgressMaxFiles += g_oArcadeBIOSList["Bios"].Length
+                for iIndex, sBIOS in g_oArcadeBIOSList["Bios"]
+                {
+                    try {
+                        FileCopy(sFolder "\" sBIOS ".zip", g_sROMMonitorFolder "\" gcRomVersionDropDown.Text, 1)
+                        iFilesCopied++
+                    }
+                }
+            }
+
             for sRom, mInfo in g_oArcadeRomList
             {
-                oProgress.Value := A_Index / g_oArcadeRomList.Count * 100 ;increment progress bar
+                oProgress.Value := A_Index / iProgressMaxFiles * 100 ;increment progress bar
 
                 ;copy the rom
-                if (mInfo["MAMEVersion"] == gcRomVersionDropDown.Text) {
+                if (mInfo["Romset"] == gcRomVersionDropDown.Text) {
                     try {
-                        FileCopy(sFolder "\" sRom ".zip", gcROMMonitorFolderEdit.Text, 1)
+                        FileCopy(sFolder "\" sRom ".zip", g_sROMMonitorFolder "\" gcRomVersionDropDown.Text, 1)
                         iFilesCopied++
                     }
                 }
 
                 ;copy folder (accompanying chd folder, for example)
-                if (mInfo["HasFolder"] == "1" && mInfo["MAMEVersion"] == gcRomVersionDropDown.Text) {
-                    try {
-                        DirCopy(sFolder "\" sRom, gcROMMonitorFolderEdit.Text "\" sRom, 1)
-                        iFilesCopied++
+                if (mInfo["HasCHD"] == "1" && mInfo["Romset"] == gcRomVersionDropDown.Text) {
+                    if (DirExist(sFolder "\" sRom)) 
+                    {
+                        try {
+                            DirCopy(sFolder "\" sRom, g_sROMMonitorFolder "\" mInfo["Romset"] "\" sRom, 1)
+                            iFilesCopied++
+                        }
                     }
                 }                
             }
 
             ;Reset all the rom access timestamps since they were just touched.
-            FileSetTime DateAdd(A_Now, -7, "days"), g_sROMMonitorFolder "\*.zip", "A"
+            ResetFileLastAccessStamps()
 
+            oProgress.Value := 100
+            Sleep 500
             oProgress.Visible := false
             oProgress.Value := 0
 
-            if (iFilesCopied > 0)
+            if (iFilesCopied > 0) {
                 MsgBox("Successfully copied " iFilesCopied " files.", "Copy Completed", 64 " Owner" guiCopyRoms.Hwnd)
-            else
+
+                ;refresh the rom list
+                Settings.FillRomList()
+                Settings.SetRomInfo()
+            }
+            else {
                 MsgBox("There were no files found to copy.", "Copy Unsuccessful", 16 " Owner" guiCopyRoms.Hwnd)
+            }
         }
 
         return
@@ -993,7 +1156,7 @@ class Setup
     {
         try guiFileTools.Opt("+Disabled")
 
-        guiCopyRoms.Show("W" 250 " H" 100 " X" A_ScreenWidth / 2 - 250 / 2 " Y" A_ScreenHeight / 2 - 100 / 2 - 75)
+        guiCopyRoms.Show("W" 250 " H" 120 " X" A_ScreenWidth / 2 - 250 / 2 " Y" A_ScreenHeight / 2 - 100 / 2 - 75)
         guiCopyRoms.Opt("+Owner" param[1])
 
         ;Delete contents of the list since user may have changed arcades
@@ -1001,16 +1164,13 @@ class Setup
 
         sROMFolder := gcROMMonitorFolderEdit.Text
 
-        gcRomVersionDropDown.Add(Setup.GetMAMEVersions())
+        gcIncludeBiosFilesCheckbox.Value := Integer(IniRead(g_sIniFile, "General", "CopyBIOSFiles", 1))
+
+        gcRomVersionDropDown.Add(Setup.GetMAMERomsets())
         gcRomVersionDropDown.Value := 1
     }
 
-    /**
-     * Gets an array containing a list of all mame versions required
-     * by the currently selected ATC arcade.
-     * @returns {String | Array} 
-     */
-    static GetMAMEVersions()
+    static GetMAMERomsets()
     {
         static aVersions := ""
 
@@ -1021,15 +1181,33 @@ class Setup
         ;populate the version list with these.
         oVersions := Map()
         for sRom, mInfo in g_oArcadeRomList {
-            oVersions[mInfo["MAMEVersion"]] := 1 ;1 is just a dummy value; we're storing the versions in the index.
+            oVersions[mInfo["Romset"]] := 1 ;1 is just a dummy value; we're storing the versions in the index.
         }
 
         aVersions := Array()
         for ver, j in oVersions {
-            aVersions.Push(ver)
+            if (ver != "daphne")
+                aVersions.Push(ver)
         }
 
         return aVersions
+    }
+
+    /**
+     * Gets an array containing a list of all mame versions required
+     * by the currently selected ATC arcade.
+     * @returns {String | Array} 
+     */
+    static GetMAMECores()
+    {
+        static aCores := ""
+
+        if (aCores)
+            return aCores
+        
+        aCores := ["mame", "mame2010", "mame2014"]
+
+        return aCores
     }
 
     static CopyRomsCloseButton_Click(*)
@@ -1086,7 +1264,7 @@ class Setup
             ;Missing file check
             if (!FileExist(sROMFolder "\" sRom ".zip"))
             {
-                Setup.oAuditLog.LogLine("AUDIT " mInfo["MAMEVersion"] " ROM: " PadString(sRom, 8) "  : Rom File missing.`n")
+                Setup.oAuditLog.LogLine("AUDIT " mInfo["Romset"] " ROM: " PadString(sRom, 8) "  : Rom File missing.`n")
                 iErrorCount++
                 continue
             }
@@ -1094,9 +1272,9 @@ class Setup
             try 
             {
                 ;Use specific versions of MAME to do the -verifyroms checks
-                if (mInfo["MAMEVersion"] == "2010")
+                if (mInfo["Romset"] == "2010")
                     exec := WshShell.Exec(g_sMame2010  ' -rompath "' sROMFolder '" -verifyroms ' sRom)
-                else if (mInfo["MAMEVersion"] == "2014")
+                else if (mInfo["Romset"] == "2014")
                     exec := WshShell.Exec(g_sMame2014  ' -rompath "' sROMFolder '" -verifyroms ' sRom)
 
                 stdout := Trim(StrReplace(exec.StdOut.ReadAll(), "`r`n", "; "), " " ";")
@@ -1123,11 +1301,11 @@ class Setup
                         stdout := " " PadString(sRom, 8) "  : Rom file is not supported in this version of MAME."
 
                     iErrorCount++
-                    Setup.oAuditLog.LogLine("AUDIT " mInfo["MAMEVersion"] " ROM: " stdout "`n")
+                    Setup.oAuditLog.LogLine("AUDIT " mInfo["Romset"] " ROM: " stdout "`n")
                 }
 
                 if (stderr)
-                    Setup.oAuditLog.LogLine("AUDIT " mInfo["MAMEVersion"] " ROM: " stderr " (stderr)`n")
+                    Setup.oAuditLog.LogLine("AUDIT " mInfo["Romset"] " ROM: " stderr " (stderr)`n")
             }
             catch as e {
                 Setup.oAuditLog.LogLine("ERROR: Calling -verifyroms, Rom: " sRom ", Message: " Setup.oAuditLog.FormatErrorMessage(e) "`n")
@@ -1146,7 +1324,7 @@ class Setup
         Setup.oAuditLog.LogLine("INFO: Please note that ROMs reporting anomalies may still work, but should be tested.`n")
 
         ;Reset all the rom access timestamps since mame just touched them all.
-        FileSetTime DateAdd(A_Now, -7, "days"), g_sROMMonitorFolder "\*.zip", "A"
+        ResetFileLastAccessStamps()
 
         param[1].Visible := false
         param[1].Value := 0
@@ -1338,8 +1516,8 @@ class Setup
             global g_sFloorsFile := g_sArcadeFolder "\" g_sArcadeString ".Floors.json"
 
             global g_sATCFolder := g_sROMMonitorFolder "\..\..\.."
-            global g_sATCHighScoreRootFolder := g_sATCFolder "\RetroVRArcade\Plugins\save"
-            global g_sHighScoreFolder := g_sATCHighScoreRootFolder "\mame2010\hi"
+            global g_sATCPluginsSaveFolder := g_sATCFolder "\RetroVRArcade\Plugins\save"
+            global g_sMAMEHiFileFolder := g_sATCPluginsSaveFolder "\mame2010\hi"
      
             Settings.FillRomList()
             Settings.SetRomInfo()

@@ -43,3 +43,6 @@ with this...
 changed title for name="detatwin" 
 from: ???!! Twin Bee (c) 1991 Konami.
 to: 出たな!! Twin Bee (c) 1991 Konami.
+
+Changed the game name="ace" to reflect content for Space Ace
+Added a section for name="lair" to reflect content for Dragon's Lair

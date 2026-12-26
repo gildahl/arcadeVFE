@@ -1,7 +1,7 @@
 /*****************************************************************************
  * @description arcadeVFE - High score parser
  * @file HighScore.ahk2
- * @author © 2025 David G. Dahlstrom
+ * @author © 2025-2027 David G. Dahlstrom
   ****************************************************************************/
 
 /******************************************************************************
@@ -500,25 +500,10 @@ class HighScore
         sHiFile := sRomName . ".hi" ;the native .hi file
         sHighFile := sRomName . ".high" ;the arcadeVFE alternate .high file
 
-        ;search for *.hi files in all possible folders
-        ;then set g_sHighScoreFolder to where it was found
-        if (g_sArcadeString != "Other")
-        {
-            for i, sVer in Setup.GetMAMEVersions()
-            {
-                global g_sHighScoreFolder := ""
-
-                if (FileExist(g_sATCHighScoreRootFolder "\mame" sVer "\hi\" sHiFile)) 
-                {
-                    global g_sHighScoreFolder := g_sATCHighScoreRootFolder "\mame" sVer "\hi"
-                    break
-                }            
-            }          
-        }
-        else 
+        if (g_sArcadeString == "Other")
         {
             ;Currently hi file support in "Other" arcades is only supported if this vfe.ini key is defined
-            global g_sHighScoreFolder := IniRead(g_sIniFile, "Other", "HiFileFolder", "")
+            global g_sMAMEHiFileFolder := IniRead(g_sIniFile, "Other", "HiFileFolder", "")
         }
 
         sRawHighScoreTable := aRawHighScoreTable := aStdoutTable := aOfficialScoreTable := ""
@@ -530,64 +515,72 @@ class HighScore
             aRawHighScoreTable := StrSplit(sRawHighScoreTable, "`r`n")
         }
 
-        ;Read *.hi file if it exists using the Hi2txt utility.
-        if (FileExist(g_sHighScoreFolder "\" sHiFile))
+        ;Read *.hi file if it exists using the openhi2txt utility.
+        sHi2txtCommand := ""
+        if (FileExist(g_sMAMEHiFileFolder "\" sHiFile))
         {
-            sHi2txtCommand := '-hiscoredat "' g_sHiscoreDatFolder '\hiscore.dat" -r "' g_sHighScoreFolder '\' sHiFile '"'
+            ;This would only get called for MAME2010 games that have a .hi file.
+            sHi2txtCommand := '-d "' g_sHi2txtFolder '\hi2txt.zip" -hiscoredat "' g_sHiscoreDatFolder '\hiscore.dat" -r "' g_sMAMEHiFileFolder '\' sHiFile '"'
+        }
+        else
+        {
+            ;This gets called for all other games and will attempt to get high score from nvram or states (MAME Current core)
+            sHi2txtCommand := '-d "' g_sHi2txtFolder '\hi2txt.zip" -hiscoredat "' g_sHiscoreDatFolder '\hiscore.dat" -g "' sRomName '" -m "' g_sATCPluginsSaveFolder '\mame"'
+        }
 
-            OG_DetectHiddenWindows := A_DetectHiddenWindows
-            DetectHiddenWindows True
+        OG_DetectHiddenWindows := A_DetectHiddenWindows
+        DetectHiddenWindows True
 
-            ;These first three lines (and the later FreeConsole and ProcessClose)
-            ;are needed to hide the console. Without this, a console window will
-            ;flash briefly on screen during startup.
-            try 
+        ;These first three lines (and the later FreeConsole and ProcessClose)
+        ;are needed to hide the console. Without this, a console window will
+        ;flash briefly on screen during startup.
+        try 
+        {
+            Run A_ComSpec,, "Hide", &com_pid
+            if (!WinWait("ahk_pid " com_pid, , 5))
             {
-                Run A_ComSpec,, "Hide", &com_pid
-                if (!WinWait("ahk_pid " com_pid, , 5))
-                {
-                    g_oLog.LogLine("ERROR: Timeout error (exceeded 5 seconds). Could not attach to console`n")
-                }
-                DllCall("AttachConsole", "UInt", com_pid)
-                bUsedConsole := true
+                g_oLog.LogLine("ERROR: Timeout error (exceeded 5 seconds). Could not attach to console`n")
             }
-            catch as e
-            {		
-                g_oLog.LogLine("ERROR: Attaching console for GetHi2TxtScores(): " g_oLog.FormatErrorMessage(e) "`n")
-                ExitApp -1
-            }
+            DllCall("AttachConsole", "UInt", com_pid)
+            bUsedConsole := true
+        }
+        catch as e
+        {		
+            g_oLog.LogLine("ERROR: Attaching console for GetHi2TxtScores(): " g_oLog.FormatErrorMessage(e) "`n")
+            ExitApp -1
+        }
 
-            try
+        try
+        {
+            stdout := stderr := ""
+
+            WshShell := ComObject("WScript.Shell")
+
+            exec := WshShell.Exec(g_sHi2txtExe  " "  sHi2txtCommand)
+            stdout := exec.StdOut.ReadAll()
+            stderr := exec.StdErr.ReadAll()
+
+            ;The *.hi file culd not be read
+            if (stderr || !stdout) 
             {
-                stdout := stderr := ""
-
-                WshShell := ComObject("WScript.Shell")
-
-                exec := WshShell.Exec(g_sHi2txtExe  " "  sHi2txtCommand)
-                stdout := exec.StdOut.ReadAll()
-                stderr := exec.StdErr.ReadAll()
-
-                ;The *.hi file culd not be read
-                if (stderr || !stdout) 
-                {
-                    stderr := StrReplace(stderr, "Error" , "Message") ;don't want this to trigger an error beep
-                    stderr := StrReplace(stderr, "`r`n", "") ;don't need the extra linefeed data
-                    g_oLog.LogLine("INFO: Hi2txt could not read high score file `"" . sHiFile . "`": " . stderr . ".`n")
-                    this._aLeaderboard := ""
-                }
-                else ;process the output
-                {
-                    stdout := Trim(stdout, "`r`n `r `n")
-                    ChangeEncoding(&stdout, "CP0", "UTF-8")
-                    aStdoutTable := StrSplit(stdout, "`r`n", A_Space)
-                }
+                stderr := StrReplace(stderr, "Error" , "Message") ;don't want this to trigger an error beep
+                stderr := StrReplace(stderr, "`r`n", "") ;don't need the extra linefeed data
+                g_oLog.LogLine("INFO: Hi2txt could not read high score file `"" . sHiFile . "`": " . stderr . ".`n")
+                this._aLeaderboard := ""
             }
-            catch as e
-            {		
-                g_oLog.LogLine("ERROR: Executing Hi2txt: " g_oLog.FormatErrorMessage(e) "`n")
-                ExitApp -1
+            else ;process the output
+            {
+                stdout := Trim(stdout, "`r`n `r `n")
+                ChangeEncoding(&stdout, "CP0", "UTF-8")
+                aStdoutTable := StrSplit(stdout, "`r`n", A_Space)
             }
         }
+        catch as e
+        {		
+            g_oLog.LogLine("ERROR: Executing Hi2txt: " g_oLog.FormatErrorMessage(e) "`n")
+            ExitApp -1
+        }
+        
 
         ;Load any world record tables
         if (FileExist(g_sOfficialHighScoreFolder "\" sHighFile))

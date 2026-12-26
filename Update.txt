@@ -1,3 +1,42 @@
+arcadeVFE v.1.4.0
+Major release for compatibility with ATC 4.0.
+
+This release is not backward compatible with earlier 
+versions of ATC, such as 3.6. So do not use if still using
+a version of ATC prior to 4.0.
+
+If you upgrade a prior arcadeVFE installation (1.2 through
+1.2.2.1 only), your action list, marquee high scores, and
+high score screenshots will be preserved. Backups are not
+preserved since they would not be compatible with ATC 4.0.  
+
+Changes:
+* Added compatibility for ATC 4.0.
+* Support new MAME romset folder structure.
+* Updated rom lists and assets for new (and removed) games.
+* Added support for Daphne (Dragon's Lair and Space Ace).
+* Added new controller groups for steering wheel and light gun
+  games.
+* Will now work with both merged and non-merged romsets (or
+  any mixture of these sets). Previously, only non-merged sets
+  were supported.
+* ROM audit function removed since main ROM monitor list in the
+  Settings screen now indicates missing roms.
+* ROM copy function now supports copying of bios files.
+* Selecting an item from the "Choose ROM" list now highlights
+  the action currently configured to handle it.
+* Double-clicking an item in the Action List now performs the 
+  same operation as the Copy Action button.
+* Reversed the order of Command and Profile controls in the 
+  Settings screen as this seems more intuitive. 
+* Rewrote backup code to support new rom structure.
+* Switched from hi2txt.exe to openhi2txt.exe to support extracting
+  high scores from nvram and save states of "current" core games.
+* Updated history.xml and mameinfo.dat to latest 0.289 releases. 
+* (fixed) Possible crash in scorecard due to null joystick object.
+* (fixed) Removed an extra voice call after ATC is closed.
+* (fixed) Additional minor enhancements and bug fixes throughout. 
+
 arcadeVFE v.1.2.2.1
 * Improved error reporting when no game controllers are detected.
 * Fixed incorrect rom count being reported by the copy roms function.
