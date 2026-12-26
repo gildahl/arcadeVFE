@@ -162,6 +162,9 @@ Once you have taken the snapshot, `use your headset's desktop portal` to view th
 
 Controller Configuration (Settings dialog)
 =======================================
+
+[See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=142s)
+
 **arcadeVFE** offers two different modes of operation. The first is a **ROM Monitor** mode that can execute game-specific actions whenever a game using a **MAME** rom file is played. This mode can provide fully automated game controller configuration in **MAME** environments like **Arcade Time Capsule**. 
     
 The second mode provides the option to trigger actions manually when a **keyboard key** or **game controller** button is pressed. Both ROM Monitor and keyboard/button actions can be added to the action list in any combination and are simultaneously active whenever the virtual arcade is running. 
