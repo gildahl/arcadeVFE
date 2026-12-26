@@ -66,7 +66,7 @@ Quick Tour
 ==========
 Once you close the **Initial Setup** dialog, you will be taken directly to the **Settings** dialog. To confirm proper installation, take a quick tour by performing these actions: 
 1. Select a game from the **Choose ROM** list on the top right. You should see its location in the arcade directly beneath. If the same machine has multiple locations, the one at the recently added floor will normally be shown. If a position is given, it is always listed from left to right as you stand in front of a row (i.e. facing the machines in that row). If you should wish to edit these locations, check the **Edit** checkbox to enable the controls.
-2. If any game is missing its ROM, it will be noted as **[ ROM MISSING ]** next to the game name.
+2. If any game is missing its ROM, it will be noted with the text **[ ROM MISSING ]** next to the game name.
 3. With a game selected (even if its rom is missing), press the **Preview GameInfo...** button at the bottom of the dialog. This will display game information that you can navigate through using the left and right arrow buttons. To Exit use the `Escape` key. 
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/d31f61e2-95e2-4b70-a615-20dc0162749c" /><br/>
