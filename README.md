@@ -57,10 +57,10 @@ Before pressing **Close** to complete the installation, and if already have a wo
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b986dbe3-7330-42d5-b9e4-e7b411ad5c4a" /><br/>
 
-If you are new to ATC and have not yet installed any roms, you may wish to refer to the section, [Copy ROMs to ATC](#Copy-ROMs-to-ATC) for a streamlined method of doing this.
+If, however, you are new to ATC and have not yet installed any roms, you may wish to refer to the section, [Copy ROMs to ATC](#Copy-ROMs-to-ATC) for a streamlined method of doing this.
 
 >[!NOTE]
-> * If you are already running **arcadeVFE** version 1.2.0.0 through 1.2.2.1, the installer will automatically upgrade you to version 1.4. Do note, however, that version 1.4 is NOT backwards compatible with ATC 3.6. It will only work with ATC 4.0.
+> * If you are already running **arcadeVFE** version 1.2.0.0 through 1.2.2.1, the installer will automatically upgrade you to version 1.4 and preserve your action list, Marquee high scores, and high score screenshots. Do note, however, that version 1.4 is NOT backwards compatible with ATC 3.6. It will only work with ATC 4.0.
 
 Quick Tour
 ==========
