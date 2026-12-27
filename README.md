@@ -12,7 +12,7 @@ Contents
 8. [Log File](#Log-File)
 9. [GameInfo Display](#GameInfo-Display)
 10. [MARQUEE Scorecard](#MARQUEE-Scorecard)
-11. [Controller Configuration ((Settings dialog))](#Controller-Configuration-((Settings-dialog)))
+11. [Controller Configuration](#Controller-Configuration)
 12. [Voice Notification](#Voice-Notification)
 13. [How to Configure Command-Line Actions](#How-to-Configure-Command-Line-Actions)
 14. [Understanding the Action List Table](#Understanding-the-Action-List-Table)
@@ -178,8 +178,8 @@ Once you have taken the snapshot, `use your headset's desktop portal` to view th
 > * The SteamVR desktop viewer works especially good for this feature.
 > * If you don't like the picture or made a mistake, even after you're done and want to do it over, simply close the desktop viewer, press the **Snap/Reset** button to reset, wait until the leaderboard reappears, then press the **Snap/Reset** button again to take another picture and re-enter your score.
 
-Controller Configuration (Settings dialog)
-=======================================
+Controller Configuration
+========================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=142s)
 
