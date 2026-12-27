@@ -6,7 +6,6 @@ Contents
 1. [Versions](#Versions)
 2. [Feature Summary](#Feature-Summary)
 3. [Online Resources](#Online-Resources)
-4. [Tested Software](#Tested-Software)
 5. [Installation](#Installation)
 6. [Quick Tour](#Quick-Tour)
 7. [Copy ROMs to ATC](#Copy-ROMs-to-ATC)
