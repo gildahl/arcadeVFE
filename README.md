@@ -2,14 +2,33 @@
 ### A Virtual Arcade Front End for **Arcade Time Capsule 4.2**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
+Contents
+1. [Versions](#Versions)
+2. [Feature Summary](#Feature-Summary)
+3. [Online Resources](#Online-Resources)
+4. [Tested Software](#Tested-Software)
+5. [Installation](#Installation)
+6. [Quick Tour](#Quick-Tour)
+7. [Copy ROMs to ATC](#Copy-ROMs-to-ATC)
+8. [Log File](#Log-File)
+9. [GameInfo Display](#GameInfo-Display)
+10. [MARQUEE Scorecard](#MARQUEE-Scorecard)
+11. [Controller Configuration (Settings dialog)](#Controller-Configuration-(Settings-dialog))
+12. [Voice Notification](#Voice-Notification)
+13. [How to Configure Command-Line Actions](#How-to-Configure-Command-Line-Actions)
+14. [Understanding the Action List Table](#Understanding-the-Action-List-Table)
+15. [User Preferences](#User-Preferences)
+16. [File Tools](#File-Tools)
+17. [Limitations](#Limitations)
+
 Versions
 ========
 If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) (earlier versions of ATC not supported).
 
 If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
-Summary
-=======
+Feature Summary
+===============
 Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that can still benefit VR arcade players. This is the gap that **arcadeVFE for ATC** seeks to fill.
 
 To this end, **arcadeVFE** includes these features: 
@@ -33,7 +52,7 @@ Resources
 * [Introducing arcadeVFE:](https://www.youtube.com/watch?v=h7ZmdLwhX-E) - A video introducing arcadeVFE's main features.
 
 Tested Software
-===============
+--------------
 **arcadeVFE** has been tested successfully with the following software, and is likely able to work with many others:
 
 * [Arcade Time Capsule (ATC)](https://x.com/ArcadeHalf?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor) - fantastic **MAME**-based VR arcade and main tested target of **arcadeVFE**
@@ -117,12 +136,12 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 >   0.139/0.139u1 --> 0.159 --> 0.200+.
 > * If a game only accepts romsets compatible with MAME 2010, then ATC will only look at the 0.139 and 0.139u1 folders. If an unforced rom is moved from another folder into the 0.159 folder, it will be run with the 2014 core. Roms placed in folders 0.200 and above are run with the "Current" core.
 
-Log
-===
+Log File
+========
 See the `log.txt` file in the `\Log` subfolder if needed for troubleshooting. This log is overwritten at the start of every run. Two beeps will be sounded whenever an error is written to the file. When reporting any issues, be sure to include the most recent log with your description of the problem. You may report errors on the Discord or in the Discussions area of this GitHub project page.
 
-GameInfo
-========
+GameInfo Display
+================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=625s)
 
@@ -135,8 +154,8 @@ In addition to general game information and pictures (which you may customize), 
 2. The game's official record high score (if such data is available). These scores come from data on the Classic Arcade Gaming site and from the game's [`gameinfo.dat`](https://mameinfo.mameworld.info/) entry.
 3. Any **MARQUEE Scorecard** high score that was entered for the game. See next section.
 
-MARQUEE Scorecard Entry
-========================
+MARQUEE Scorecard
+=================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=896s)
 
