@@ -12,7 +12,7 @@ Contents
 8. [Log File](#Log-File)
 9. [GameInfo Display](#GameInfo-Display)
 10. [MARQUEE Scorecard](#MARQUEE-Scorecard)
-11. [Controller Configuration (Settings dialog)](#Controller-Configuration-(Settings-dialog))
+11. [Controller Configuration (Settings dialog)](#Controller-Configuration-((Settings-dialog)))
 12. [Voice Notification](#Voice-Notification)
 13. [How to Configure Command-Line Actions](#How-to-Configure-Command-Line-Actions)
 14. [Understanding the Action List Table](#Understanding-the-Action-List-Table)
