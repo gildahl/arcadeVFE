@@ -893,42 +893,45 @@ class Settings
 		g_mRomsByName[TRACKBALL] := TRACKBALL
 
 		;Loop through all the rom files. These must have a *.zip extension
-		Loop Files g_sROMMonitorFolder "\*.zip", "R"
+		if (g_sROMMonitorFolder && DirExist(g_sROMMonitorFolder))
 		{
-			SplitPath(A_LoopFileName,&OutDir,,,&OutNameNoExt)
-
-			;Filter using the current arcade's audit list if available,
-			;otherwise assume all roms in the folder are potentially valid
-			if (g_oArcadeRomList.Count && g_sArcadeString != "Other")
+			Loop Files g_sROMMonitorFolder "\*.zip", "R"
 			{
-				if (!g_oArcadeRomList.Has(OutNameNoExt))
-					continue
-			}
+				SplitPath(A_LoopFileName,&OutDir,,,&OutNameNoExt)
 
-			;Override the version in the arcade rom list with the folder the rom is actually in
-			sDir := SubStr(A_LoopFileDir, InStr(A_LoopFileDir, "\",, -1)+1)
-			sDir := sDir == "roms" ? "daphne" : sDir
-			g_oArcadeRomList[OutNameNoExt]["Romset"] := sDir
-
-			oGameInfo := ReadListXML.GetXMLMetaInfo(g_sGamesXMLFile, OutNameNoExt)
-			
-			if (oGameInfo)
-			{
-				if (g_mRomsByName.Has(oGameInfo["description"]))
+				;Filter using the current arcade's audit list if available,
+				;otherwise assume all roms in the folder are potentially valid
+				if (g_oArcadeRomList.Count && g_sArcadeString != "Other")
 				{
-					 g_mRomsByName[oGameInfo["description"] " (" OutNameNoExt ")"] := OutNameNoExt ;duplicate, so add the rom name to make it unique
-					 sGameList := sGameList oGameInfo["description"] " (" OutNameNoExt ")`n"
+					if (!g_oArcadeRomList.Has(OutNameNoExt))
+						continue
 				}
-				else
-				{
-					g_mRomsByName[oGameInfo["description"]] := OutNameNoExt 
-					sGameList := sGameList oGameInfo["description"] "`n"
-				}
-			}
 
-			aAuditList.Push(OutNameNoExt)
+				;Override the version in the arcade rom list with the folder the rom is actually in
+				sDir := SubStr(A_LoopFileDir, InStr(A_LoopFileDir, "\",, -1)+1)
+				sDir := sDir == "roms" ? "daphne" : sDir
+				g_oArcadeRomList[OutNameNoExt]["Romset"] := sDir
+
+				oGameInfo := ReadListXML.GetXMLMetaInfo(g_sGamesXMLFile, OutNameNoExt)
+				
+				if (oGameInfo)
+				{
+					if (g_mRomsByName.Has(oGameInfo["description"]))
+					{
+						g_mRomsByName[oGameInfo["description"] " (" OutNameNoExt ")"] := OutNameNoExt ;duplicate, so add the rom name to make it unique
+						sGameList := sGameList oGameInfo["description"] " (" OutNameNoExt ")`n"
+					}
+					else
+					{
+						g_mRomsByName[oGameInfo["description"]] := OutNameNoExt 
+						sGameList := sGameList oGameInfo["description"] "`n"
+					}
+				}
+
+				aAuditList.Push(OutNameNoExt)
+			}
 		}
-
+		
 		;Now add any missing games to the list	
 		for sGame, oRomInfo in g_oArcadeRomList
 		{
