@@ -15,7 +15,7 @@
 /***********************************************************************
 * Compiler directives
 ************************************************************************/
-global CodeVersion := "1.4.0.0"
+global CodeVersion := "1.4.1.0"
 ;@Ahk2Exe-Let version = %A_PriorLine~U)^(.+"){1}(.+)".*$~$2%
 ;@Ahk2Exe-SetCopyright © 2027 David G. Dahlstrom
 ;@Ahk2Exe-SetProductName arcadeVFE

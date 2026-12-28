@@ -1,8 +1,8 @@
-arcadeVFE 4.0.0.0
+arcadeVFE 1.4.1.0
 The Virtual Arcade Front End
 ============================
 
 For full install and configuration instructions, see documentation at
 https://github.com/gildahl/arcadeVFE
 
-(c) 2027 David Dahlstrom
+(c) 2026-2027 David Dahlstrom
