@@ -1,15 +1,34 @@
 # arcadeVFE for ATC
-### A Virtual Arcade Front End for **Arcade Time Capsule 4.0**
+### A Virtual Arcade Front End for **Arcade Time Capsule 4.3**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
+
+Contents
+========
+1. [Versions](#Versions)
+2. [Feature Summary](#Feature-Summary)
+3. [Online Resources](#Online-Resources)
+5. [Installation](#Installation)
+6. [Quick Tour](#Quick-Tour)
+7. [Copy ROMs to ATC](#Copy-ROMs-to-ATC)
+8. [Log File](#Log-File)
+9. [GameInfo Display](#GameInfo-Display)
+10. [MARQUEE Scorecard](#MARQUEE-Scorecard)
+11. [Controller Configuration](#Controller-Configuration)
+12. [Voice Notification](#Voice-Notification)
+13. [How to Configure Command-Line Actions](#How-to-Configure-Command-Line-Actions)
+14. [Understanding the Action List Table](#Understanding-the-Action-List-Table)
+15. [User Preferences](#User-Preferences)
+16. [File Tools](#File-Tools)
+17. [Limitations](#Limitations)
 
 Versions
 ========
-If using **ATC** 4.0, please use **arcadeVFE** 1.4 or higher (coming soon).
+If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) (earlier versions of ATC not supported).
 
 If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
 
-Summary
-=======
+Feature Summary
+===============
 Virtual Reality arcades based on **MAME** like **Arcade Time Capsule**, do not need conventional front-ends since players walk the floor of the virtual arcade, choosing games just as in real life. So there's no need for game selection menus, pictures and videos of gameplay, or background ambiance sounds since that's already right in front of the player. However, there are still a few important game controller, rom management, and information features common in front-ends that can still benefit VR arcade players. This is the gap that **arcadeVFE for ATC** seeks to fill.
 
 To this end, **arcadeVFE** includes these features: 
@@ -25,15 +44,15 @@ To this end, **arcadeVFE** includes these features:
 * Voice notification of game control layout changes.
 * Automatically run [**RawAccel**](https://github.com/RawAccelOfficial/rawaccel) if you need it.
 
-Resources
-=========
+Online Resources
+================
 * [GitHub:](https://github.com/gildahl/Background-Game-Profile-Switcher) - documentation and source code.
 * [Discord:](https://discord.gg/yQ7THG6d2u) - provide comments and report issues. 
 * [ATC "Monster" Control Panel Guide:](https://docs.google.com/document/d/1_UpA_Fa-1jQdQMLDDSFTut15gjGnhjljFkd_raw9Ox4/edit?tab=t.0) - build the ultimate ATC control panel.
 * [Introducing arcadeVFE:](https://www.youtube.com/watch?v=h7ZmdLwhX-E) - A video introducing arcadeVFE's main features.
 
 Tested Software
-===============
+--------------
 **arcadeVFE** has been tested successfully with the following software, and is likely able to work with many others:
 
 * [Arcade Time Capsule (ATC)](https://x.com/ArcadeHalf?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor) - fantastic **MAME**-based VR arcade and main tested target of **arcadeVFE**
@@ -53,14 +72,14 @@ To install arcadeVFE 1.4, follow these four steps:
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/7e59fda8-308a-4af2-a3ef-2b6c4c35decc" /><br/>
 
-Before pressing **Close** to complete the installation, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's configuration, high score, and rom files.
+Before pressing **Close** to complete the installation, and if already have a working ATC installation, you may wish to press **File Tools...** and press the Backup button on each of the three panels to back-up ATC's rom files, configuration files, and machine state files.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b986dbe3-7330-42d5-b9e4-e7b411ad5c4a" /><br/>
 
-If you are new to ATC and have not yet installed any roms, you may wish to refer to the section, [Copy ROMs to ATC](#Copy-ROMs-to-ATC) for a streamlined method of doing this.
+If, however, you are new to ATC and have not yet installed any roms, you may wish to refer to the section, [Copy ROMs to ATC](#Copy-ROMs-to-ATC) for a streamlined method of doing this.
 
 >[!NOTE]
-> * If you are already running **arcadeVFE** version 1.2.0.0 through 1.2.2.1, the installer will automatically upgrade you to version 1.4. Do note, however, that version 1.4 is NOT backwards compatible with ATC 3.6. It will only work with ATC 4.0.
+> * If you are already running **arcadeVFE** version 1.2.0.0 through 1.2.2.1, the installer will automatically upgrade you to version 1.4 and preserve your action list, Marquee high scores, and high score screenshots. Do note, however, that version 1.4 is NOT backwards compatible with ATC 3.6. It will only work with ATC 4.0.
 
 Quick Tour
 ==========
@@ -117,26 +136,26 @@ You may use **arcadeVFE** to make it a little easier to copy your roms into the 
 >   0.139/0.139u1 --> 0.159 --> 0.200+.
 > * If a game only accepts romsets compatible with MAME 2010, then ATC will only look at the 0.139 and 0.139u1 folders. If an unforced rom is moved from another folder into the 0.159 folder, it will be run with the 2014 core. Roms placed in folders 0.200 and above are run with the "Current" core.
 
-Log
-===
+Log File
+========
 See the `log.txt` file in the `\Log` subfolder if needed for troubleshooting. This log is overwritten at the start of every run. Two beeps will be sounded whenever an error is written to the file. When reporting any issues, be sure to include the most recent log with your description of the problem. You may report errors on the Discord or in the Discussions area of this GitHub project page.
 
-GameInfo
-========
+GameInfo Display
+================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=625s)
 
-**arcadeVFE** supports display of detailed Game Information that may be viewed by simply accessing the desktop viewport on your headset. This information comes from the included files, [`history.xml`](https://www.arcade-history.com/index.php?page=download) and [`gameinfo.dat`](https://mameinfo.mameworld.info/), and can also include pictures of your choice--for example, flyers, pcbs, or pictures of real cab control panels (which can be very handy as a reference in the Candy Cab rooms of ATC). Pages on this screen may be changed by clicking on the left or right side of the screen using your motion controller, using by using mapped controller buttons, or by using the left/right arrow keys on your keyboard.<br/>
+**arcadeVFE** supports multi-page display of detailed Game Information that may be viewed by simply accessing the desktop viewport on your headset. This information comes from the included files, [`history.xml`](https://www.arcade-history.com/index.php?page=download) and [`gameinfo.dat`](https://mameinfo.mameworld.info/), and may also feature pictures--for example, flyers, pcbs, or pictures of real cab control panels (which can be handy as a reference in the Candy Cab rooms of ATC). Pages on this screen may be changed by clicking on the left or right side of the screen using your motion controller, using by using mapped controller buttons, or by using the left/right arrow keys on your keyboard.<br/>
 
 <img width="900" alt="GameInfo" src="https://github.com/user-attachments/assets/95714c3d-6ec2-47fd-9b52-2e0b974b17e3" /><br/>
 
 In addition to general game information and pictures (which you may customize), the GameInfo screen also shows up to three different kinds of high scores for the game.
-1. The leaderboard for the machine if it is supported by the MAME high score plug-in and the Hi2txt reader (if you entered your initials into the **Initial Setup** dialog, then scores with your intitials will also be highlighted).
+1. The leaderboard for the machine if it is supported by the MAME high score plug-in and the openhi2txt reader (if you entered your initials into the **Initial Setup** dialog, then scores with your intitials will also be highlighted).
 2. The game's official record high score (if such data is available). These scores come from data on the Classic Arcade Gaming site and from the game's [`gameinfo.dat`](https://mameinfo.mameworld.info/) entry.
 3. Any **MARQUEE Scorecard** high score that was entered for the game. See next section.
 
-MARQUEE Scorecard Entry
-========================
+MARQUEE Scorecard
+=================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=896s)
 
@@ -160,12 +179,12 @@ Once you have taken the snapshot, `use your headset's desktop portal` to view th
 > * The SteamVR desktop viewer works especially good for this feature.
 > * If you don't like the picture or made a mistake, even after you're done and want to do it over, simply close the desktop viewer, press the **Snap/Reset** button to reset, wait until the leaderboard reappears, then press the **Snap/Reset** button again to take another picture and re-enter your score.
 
-Controller Configuration (Settings dialog)
-=======================================
+Controller Configuration
+========================
 
 [See how it works](https://www.youtube.com/watch?v=h7ZmdLwhX-E&t=142s)
 
-**arcadeVFE** offers two different modes of operation. The first is a **ROM Monitor** mode that can execute game-specific actions whenever a game using a **MAME** rom file is played. This mode can provide fully automated game controller configuration in **MAME** environments like **Arcade Time Capsule**. 
+**arcadeVFE** offers two different modes of operation. The first is a **ROM Monitor** mode that can execute game-specific actions whenever a game using a **MAME** rom file is played. This mode can provide fully automated game controller configuration in **Arcade Time Capsule**. 
     
 The second mode provides the option to trigger actions manually when a **keyboard key** or **game controller** button is pressed. Both ROM Monitor and keyboard/button actions can be added to the action list in any combination and are simultaneously active whenever the virtual arcade is running. 
 
