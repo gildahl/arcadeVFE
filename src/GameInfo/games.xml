@@ -15122,7 +15122,7 @@
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
 	<machine name="grdians" sourcefile="seta/seta2.cpp">
-		<description>Guardians / Denjin Makai II (P-FG01-1 PCB)</description>
+		<description>Guardians - Denjin Makai II (P-FG01-1 PCB)</description>
 		<year>1995</year>
 		<manufacturer>Winkysoft (Banpresto license)</manufacturer>
 		<driver status="imperfect" emulation="good" cocktail="preliminary" savestate="unsupported"/>

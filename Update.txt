@@ -1,3 +1,14 @@
+arcadeVFE v.1.4.1
+Important hot fix and minor data update
+
+* [hotfix] Fixed a potentially long delay in the Initial Setup
+  dialog when the ROM Folder to Monitor field was blank (such as on
+  first install). 
+* Changed "Gun Alley" floor name to "R&D"
+* Corrected some machine location data.
+* Added additional games to hi2txt.zip
+* Added missing marquee images.
+
 arcadeVFE v.1.4.0
 Major release for compatibility with ATC 4.0.
 

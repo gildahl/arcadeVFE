@@ -7,11 +7,12 @@
 #include ..\ReadListXML.ahk2
 #include ..\JSON.ahk
 
-sAsset := "marquee"
+sAsset := "flyers"
 
 ;sROMFolder := "D:\Stand Alone\Arcade Time Capsule\RetroVRArcade\Content\Roms"
 sSourceImageFolder := "E:\Development\Projects\arcadeVFE\src\Media\" sAsset
-sDestinationFolder := "E:\Development\Projects\arcadeVFE\src\GameInfo\" sAsset
+sDestinationFolder := "E:\Development\Projects\arcadeVFE\src\GameInfo\Assets\" sAsset
+;sDestinationFolder := "E:\Development\Projects\arcadeVFE\src\GameInfo\" sAsset  ;for marquee and logo
 ;sLogoFolder := "E:\Development\Projects\arcadeVFE\src\Media\Logo"
 sGamesXMLFile := "E:\Development\Projects\arcadeVFE\src\GameInfo\games.xml"
 sRomList := "E:\Development\Projects\arcadeVFE\src\Arcade\Arcade Time Capsule 4.0.Roms.json"
@@ -27,18 +28,26 @@ iMissing := 0
 
 for sGame, oRomInfo in oArcadeRomList
 {
-    try { 
-        if (!FileExist(sDestinationFolder "\" sGame ".*"))
-            FileCopy(sSourceImageFolder "\" sGame ".png", sDestinationFolder)
-    }
-    catch {
-        oGameInfo := ReadListXML.GetXMLMetaInfo(sGamesXMLFile, sGame)
-        sDescription := ""
-        try sDescription := oGameInfo["description"]
-        FileAppend(sGame " - " sDescription "`n", sDestinationFolder "\!missing.txt")
+    ;if (!FileExist(sDestinationFolder "\" sGame ".*"))
+    ;{
+        if (FileExist(sSourceImageFolder "\" sGame ".png"))
+        {
+            FileCopy(sSourceImageFolder "\" sGame ".png", sDestinationFolder, 1)
+        }
+        else if (FileExist(sSourceImageFolder "\" sGame ".jpg"))
+        {
+            FileCopy(sSourceImageFolder "\" sGame ".jpg", sDestinationFolder, 1)
+        }
+        else 
+        {
+            oGameInfo := ReadListXML.GetXMLMetaInfo(sGamesXMLFile, sGame)
+            sDescription := ""
+            try sDescription := oGameInfo["description"]
+            FileAppend(sGame " - " sDescription "`n", sDestinationFolder "\!missing.txt")
 
-        iMissing++
-    }
+            iMissing++
+        }
+    ;}
 }
 
 FileAppend("Total Missing: " iMissing "`n", sDestinationFolder "\!missing.txt")
