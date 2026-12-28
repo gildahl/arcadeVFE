@@ -150,7 +150,7 @@ GameInfo Display
 <img width="900" alt="GameInfo" src="https://github.com/user-attachments/assets/95714c3d-6ec2-47fd-9b52-2e0b974b17e3" /><br/>
 
 In addition to general game information and pictures (which you may customize), the GameInfo screen also shows up to three different kinds of high scores for the game.
-1. The leaderboard for the machine if it is supported by the MAME high score plug-in and the Hi2txt reader (if you entered your initials into the **Initial Setup** dialog, then scores with your intitials will also be highlighted).
+1. The leaderboard for the machine if it is supported by the MAME high score plug-in and the openhi2txt reader (if you entered your initials into the **Initial Setup** dialog, then scores with your intitials will also be highlighted).
 2. The game's official record high score (if such data is available). These scores come from data on the Classic Arcade Gaming site and from the game's [`gameinfo.dat`](https://mameinfo.mameworld.info/) entry.
 3. Any **MARQUEE Scorecard** high score that was entered for the game. See next section.
 
