@@ -102,7 +102,7 @@ Copy ROMs to ATC
 You may use **arcadeVFE** to make it a little easier to copy your roms into the appropriate **Arcade Time Capsule**, folders.
 
 **Preparation:**
-1. Ideally, ensure sure all of ATC's rom folders are empty. The key folders are 0.139, 0.139u1, 0.159, 0.287.
+1. Ideally, ensure sure all of ATC's rom folders are empty. The key folders are 0.139, 0.139u1, 0.159, 0.287. _Note that the Copy ROMs feature uses the 0.287 folder for games marked in the official rom list as "current"_.
 2. Stage roms for each of these versions somewhere on your computer. These roms may be _merged_ or _non-merged_ rom sets, Don't forget to include subfolders containing chd files (such as `\kinst`) in your rom folders.
 
 > [!IMPORTANT]
