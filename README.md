@@ -63,8 +63,8 @@ Tested Software
 
 Installation
 ============
-To install arcadeVFE 1.4, follow these four steps:
-1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.2.2.1) page.
+To install arcadeVFE 1.4.1, follow these four steps:
+1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.1.0) page.
 
 2. Run the installer and follow the prompts.
 3. At the end of the install, accept the option to launch **arcadeVFE**.
