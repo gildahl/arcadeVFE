@@ -573,6 +573,23 @@ class HighScore
                 stdout := Trim(stdout, "`r`n `r `n")
                 ChangeEncoding(&stdout, "CP0", "UTF-8")
                 aStdoutTable := StrSplit(stdout, "`r`n", A_Space)
+
+                ;some games, like galaga88 may list additional non-table elements, 
+                ;that can be identified as not having a | character, so remove them.                
+                bKeepSearching := true
+                while bKeepSearching
+                {
+                    bKeepSearching := false
+                    loop aStdoutTable.Length
+                    {
+                        if (!InStr(aStdoutTable[A_Index], "|"))
+                        {
+                            aStdoutTable.RemoveAt(A_Index)
+                            bKeepSearching := true
+                            break
+                        }
+                    }
+                }
             }
         }
         catch as e
@@ -845,7 +862,10 @@ class HighScore
 
                         ;if columns in a table should be skipped, mark them here
                         if (InStr(aTable["TITLE"], "<OFFICIAL/>")) ;Locations are long so provisionally remove them
-                            aSkipColumns.Push(iLocationColumn)
+                        {
+                            if (!Integer(IniRead(g_sIniFile, "GameInfo", "ShowHighScoreLocation", 0)))
+                                aSkipColumns.Push(iLocationColumn)
+                        }
                     }
                     
                     ;Look-up whether the game needs to support non-monospace 
