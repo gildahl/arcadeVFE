@@ -1,5 +1,5 @@
 # arcadeVFE for ATC
-### A Virtual Arcade Front End for **Arcade Time Capsule 4.3**
+### A Virtual Arcade Front End for **Arcade Time Capsule 4**
 <img width="200" height="200" alt="furry_elephant_vr_arcade_128x128" src="https://github.com/user-attachments/assets/9e708a1a-9422-46ff-91c3-864eef4868a9" />
 
 Contents
@@ -23,9 +23,9 @@ Contents
 
 Versions
 ========
-If using **ATC** 4.2, please use [**arcadeVFE** 1.4](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.0.0) (earlier versions of ATC not supported).
+If using **ATC** 4.0+, please use [**arcadeVFE** 1.4.1](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.1.0) (versions of ATC prior to 4.0 not supported).
 
-If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0 not supported).
+If using **ATC** 3.6, please use legacy **arcadeVFE** 1.2.2.1 (ATC 4.0+ not supported).
 
 Feature Summary
 ===============
@@ -63,8 +63,8 @@ Tested Software
 
 Installation
 ============
-To install arcadeVFE 1.4, follow these four steps:
-1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.2.2.1) page.
+To install arcadeVFE 1.4.1, follow these four steps:
+1. Download the Windows installer from the [Releases](https://github.com/gildahl/arcadeVFE/releases/tag/v1.4.1.0) page.
 
 2. Run the installer and follow the prompts.
 3. At the end of the install, accept the option to launch **arcadeVFE**.
@@ -102,7 +102,7 @@ Copy ROMs to ATC
 You may use **arcadeVFE** to make it a little easier to copy your roms into the appropriate **Arcade Time Capsule**, folders.
 
 **Preparation:**
-1. Ideally, ensure sure all of ATC's rom folders are empty. The key folders are 0.139, 0.139u1, 0.159, 0.287.
+1. Ideally, ensure sure all of ATC's rom folders are empty. The key folders are 0.139, 0.139u1, 0.159, 0.287. _Note that the Copy ROMs feature uses the 0.287 folder for games marked in the official rom list as "current"_.
 2. Stage roms for each of these versions somewhere on your computer. These roms may be _merged_ or _non-merged_ rom sets, Don't forget to include subfolders containing chd files (such as `\kinst`) in your rom folders.
 
 > [!IMPORTANT]
