@@ -15,7 +15,7 @@
 /***********************************************************************
 * Compiler directives
 ************************************************************************/
-global CodeVersion := "1.4.1.0"
+global CodeVersion := "1.4.2.0"
 ;@Ahk2Exe-Let version = %A_PriorLine~U)^(.+"){1}(.+)".*$~$2%
 ;@Ahk2Exe-SetCopyright © 2027 David G. Dahlstrom
 ;@Ahk2Exe-SetProductName arcadeVFE
@@ -104,6 +104,7 @@ global g_iRawAccelPID := 0
 global g_sLastActionKey := ""
 global g_bSuppressLastAccess := false
 global g_bHideCursor := 0
+global g_bShowHighScoreLocation := 0
 global g_iGameInfoFontSize := 18
 global g_iScorecardScale1 := 40
 global g_iScorecardScale2 := 50
@@ -548,6 +549,7 @@ LoadConfig()
 	;Initialize Settings GameInfo preferences
 	global g_iMonitor := InitializeIniNumber("GameInfo", "Monitor", g_iMonitor)
 	global g_bHideCursor := InitializeIniNumber("GameInfo", "HideCursor", g_bHideCursor)
+	global g_bShowHighScoreLocation := InitializeIniNumber("GameInfo", "ShowHighScoreLocation", g_bShowHighScoreLocation)
 	global g_iMaxHSTableRows := InitializeIniString("GameInfo", "MaxHighScoreTableRows", g_iMaxHSTableRows)
 
 	;override if in test mode
