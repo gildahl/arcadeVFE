@@ -1,0 +1,38 @@
+;Creates a !missing.txt file in the official scores folder.
+
+#Requires AutoHotkey v2.0
+
+#include ..\ReadListXML.ahk2
+#include ..\JSON.ahk
+
+global g_oLog := AppLog()
+CodeVersion := "1.4.1.0"
+oArcadeRomList := ""
+
+sROMListFile := "E:\Development\Projects\arcadeVFE\src\Arcade\Arcade Time Capsule 4.0.Roms.json"
+sDestinationFolder := "E:\Development\Projects\arcadeVFE\src\GameInfo\Scores\Official"
+sGamesXMLFile := "E:\Development\Projects\arcadeVFE\src\GameInfo\games.xml"
+
+if (FileExist(sRomListFile))
+{
+    sJSON := FileRead(sRomListFile)
+    oArcadeRomList := JSON.parse(sJSON)
+}
+
+try FileDelete(sDestinationFolder "\!missing.txt")
+iMissing := 0 
+
+for sGame, oRomInfo in oArcadeRomList
+{
+    if (!FileExist(sDestinationFolder "\" sGame ".high"))
+    {
+        oGameInfo := ReadListXML.GetXMLMetaInfo(sGamesXMLFile, sGame)
+        sDescription := ""
+        try sDescription := oGameInfo["description"]
+        FileAppend(sGame " - " sDescription "`n", sDestinationFolder "\!missing.txt")
+
+        iMissing++
+    }
+}
+
+FileAppend("`nTotal Missing: " iMissing "`n", sDestinationFolder "\!missing.txt")
